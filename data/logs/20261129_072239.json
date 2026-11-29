@@ -1,0 +1,39 @@
+{
+  "run_timestamp": "2026-11-29T07:22:39.283280",
+  "end_timestamp": "2026-11-29T07:24:56.053425",
+  "duration_seconds": 136.8,
+  "success": true,
+  "stats": {
+    "timestamp": "2026-11-29T07:22:39.283280",
+    "days_back": 7,
+    "sources": {
+      "cna": {
+        "scraped": 13,
+        "status": "success"
+      },
+      "xinhua": {
+        "scraped": 11,
+        "status": "success"
+      },
+      "weibo": {
+        "scraped": 10,
+        "status": "success"
+      }
+    },
+    "deduplication": {
+      "before": 34,
+      "after": 29,
+      "removed": 5
+    },
+    "classification": {
+      "total": 29,
+      "relevant": 20,
+      "status": "success"
+    },
+    "naval_transits": {
+      "new_entries": 0,
+      "status": "success"
+    }
+  },
+  "console_output": "2026-11-29 07:22:39,283 Starting Daily News Update - 2026-11-29 07:22:39\n2026-11-29 07:22:39,283 Days back: 7\n2026-11-29 07:23:09,180 CNA: scraped 13 articles\n2026-11-29 07:23:36,467 Xinhua: scraped 11 articles\n2026-11-29 07:23:42,199 Weibo: scraped 10 posts\n2026-11-29 07:23:42,199 Total articles scraped: 34\n2026-11-29 07:23:45,632 Dedup: 34 → 29 (removed 5)\n2026-11-29 07:24:55,776 Classified: 29, Relevant: 20\n2026-11-29 07:24:55,913 Saved: data/news_classified.json, data/news_relevant.json\n2026-11-29 07:24:55,961 Naval transits updated: 0 new entries\n2026-11-29 07:24:56,053 Synced 73 transit records to JSON\n"
+}
