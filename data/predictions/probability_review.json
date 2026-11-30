@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-29 09:56:13",
+  "generated_at": "2026-11-30 11:10:20",
   "threshold": 20,
-  "base_rate": 0.1319,
+  "base_rate": 0.1291,
   "alert_cutoff": 0.3,
   "gates": {
     "min_n": 30,
@@ -11,87 +11,87 @@
   "note": "高架次為稀有事件（基準約 11%），正樣本少於 10 個時 Brier/AUC 不可信",
   "daily": {
     "new": {
-      "date": "2026-11-29",
-      "prob": 0.163,
-      "actual": 0.0,
+      "date": "2026-11-30",
+      "prob": 0.018,
+      "actual": 3.0,
       "threshold": 20,
       "alerted": false,
       "happened": false,
       "outcome": "correct_quiet"
     },
     "legacy": {
-      "date": "2026-11-29",
-      "prob": 0.409,
-      "actual": 0.0,
+      "date": "2026-11-30",
+      "prob": 0.203,
+      "actual": 3.0,
       "threshold": 20,
-      "alerted": true,
+      "alerted": false,
       "happened": false,
-      "outcome": "false_alarm"
+      "outcome": "correct_quiet"
     }
   },
   "models": {
     "new": {
       "label": "SurgeForecaster 3.0.0",
-      "n": 116,
+      "n": 117,
       "n_positive": 16,
       "enough": true,
       "enough_auc": true,
       "window": [
         "2026-07-27",
-        "2026-11-29"
+        "2026-11-30"
       ],
       "alert_cutoff": 0.3,
-      "mean_prob": 0.1138,
-      "observed_rate": 0.1379,
-      "calibration_ratio": 0.8251,
+      "mean_prob": 0.113,
+      "observed_rate": 0.1368,
+      "calibration_ratio": 0.8263,
       "alerts": 3,
       "hits": 2,
       "false_alarms": 1,
       "misses": 14,
       "precision": 0.6667,
       "recall": 0.125,
-      "alert_rate": 0.0259,
-      "brier": 0.1151,
-      "brier_base": 0.1189,
-      "brier_skill": 0.0316,
-      "roc_auc": 0.5988,
+      "alert_rate": 0.0256,
+      "brier": 0.1142,
+      "brier_base": 0.1181,
+      "brier_skill": 0.0329,
+      "roc_auc": 0.6027,
       "pr_auc": 0.2951
     },
     "legacy": {
       "label": "CatBoost 2.8.0",
-      "n": 120,
+      "n": 121,
       "n_positive": 16,
       "enough": true,
       "enough_auc": true,
       "window": [
         "2026-07-31",
-        "2026-11-29"
+        "2026-11-30"
       ],
       "alert_cutoff": 0.3,
-      "mean_prob": 0.334,
-      "observed_rate": 0.1333,
-      "calibration_ratio": 2.5051,
+      "mean_prob": 0.3329,
+      "observed_rate": 0.1322,
+      "calibration_ratio": 2.5178,
       "alerts": 60,
       "hits": 12,
       "false_alarms": 48,
       "misses": 4,
       "precision": 0.2,
       "recall": 0.75,
-      "alert_rate": 0.5,
-      "brier": 0.1596,
-      "brier_base": 0.1156,
-      "brier_skill": -0.381,
-      "roc_auc": 0.6671,
-      "pr_auc": 0.2651
+      "alert_rate": 0.4959,
+      "brier": 0.1586,
+      "brier_base": 0.1147,
+      "brier_skill": -0.3822,
+      "roc_auc": 0.6696,
+      "pr_auc": 0.265
     }
   },
   "calibration": {
     "new": [
       {
         "range": "0-10%",
-        "n": 58,
-        "mean_prob": 0.0629,
-        "observed_rate": 0.1034
+        "n": 59,
+        "mean_prob": 0.0621,
+        "observed_rate": 0.1017
       },
       {
         "range": "10-20%",
@@ -127,9 +127,9 @@
       },
       {
         "range": "20-30%",
-        "n": 31,
-        "mean_prob": 0.254,
-        "observed_rate": 0.0968
+        "n": 32,
+        "mean_prob": 0.2524,
+        "observed_rate": 0.0938
       },
       {
         "range": "30-50%",
@@ -154,37 +154,37 @@
         "alerts": 0,
         "hits": 0,
         "misses": 1,
-        "mean_prob": 0.084,
+        "mean_prob": 0.0676,
         "observed_rate": 0.1429,
         "max_prob": 0.163,
         "max_actual": 33.0,
         "point": {
           "n": 7,
-          "mae": 6.69,
-          "rmse": 11.62,
-          "bias": -1.71,
-          "pin90": 4.03,
+          "mae": 6.84,
+          "rmse": 11.64,
+          "bias": -2.04,
+          "pin90": 4.24,
           "cov90": 0.857,
-          "width": 21.4,
+          "width": 20.7,
           "bias_convention": "predicted_minus_actual",
           "baselines": {
-            "persistence": 13.14,
-            "EMA-14": 9.14,
-            "median-28": 7.29
+            "persistence": 11.0,
+            "EMA-14": 9.4,
+            "median-28": 7.5
           },
-          "mae_skill_vs_persistence": 0.491
+          "mae_skill_vs_persistence": 0.378
         }
       },
       "legacy": {
         "days": 7,
         "n": 7,
         "n_positive": 1,
-        "alerts": 2,
+        "alerts": 1,
         "hits": 0,
         "misses": 1,
-        "mean_prob": 0.2794,
+        "mean_prob": 0.249,
         "observed_rate": 0.1429,
-        "max_prob": 0.416,
+        "max_prob": 0.409,
         "max_actual": 33.0,
         "point": {
           "n": 7,
@@ -193,14 +193,14 @@
           "bias": -2.39,
           "pin90": 4.45,
           "cov90": 0.571,
-          "width": 8.9,
+          "width": 7.9,
           "bias_convention": "predicted_minus_actual",
           "baselines": {
-            "persistence": 13.14,
-            "EMA-14": 9.14,
-            "median-28": 7.29
+            "persistence": 11.0,
+            "EMA-14": 9.4,
+            "median-28": 7.5
           },
-          "mae_skill_vs_persistence": 0.468
+          "mae_skill_vs_persistence": 0.365
         }
       }
     },
@@ -212,25 +212,25 @@
         "alerts": 3,
         "hits": 2,
         "misses": 5,
-        "mean_prob": 0.1483,
+        "mean_prob": 0.1445,
         "observed_rate": 0.25,
         "max_prob": 0.4,
         "max_actual": 49.0,
         "point": {
           "n": 28,
-          "mae": 8.41,
+          "mae": 8.39,
           "rmse": 12.41,
-          "bias": -2.96,
-          "pin90": 5.39,
+          "bias": -2.95,
+          "pin90": 5.37,
           "cov90": 0.786,
-          "width": 24.1,
+          "width": 23.8,
           "bias_convention": "predicted_minus_actual",
           "baselines": {
-            "persistence": 11.68,
-            "EMA-14": 10.1,
-            "median-28": 9.18
+            "persistence": 11.54,
+            "EMA-14": 10.01,
+            "median-28": 8.95
           },
-          "mae_skill_vs_persistence": 0.28
+          "mae_skill_vs_persistence": 0.273
         }
       },
       "legacy": {
@@ -240,25 +240,25 @@
         "alerts": 16,
         "hits": 5,
         "misses": 2,
-        "mean_prob": 0.3518,
+        "mean_prob": 0.349,
         "observed_rate": 0.2333,
         "max_prob": 0.677,
         "max_actual": 49.0,
         "point": {
           "n": 30,
-          "mae": 8.69,
-          "rmse": 12.99,
-          "bias": -5.43,
-          "pin90": 6.52,
-          "cov90": 0.433,
-          "width": 9.6,
+          "mae": 8.53,
+          "rmse": 12.94,
+          "bias": -5.26,
+          "pin90": 6.37,
+          "cov90": 0.467,
+          "width": 9.3,
           "bias_convention": "predicted_minus_actual",
           "baselines": {
-            "persistence": 11.33,
-            "EMA-14": 9.72,
-            "median-28": 8.87
+            "persistence": 11.2,
+            "EMA-14": 9.64,
+            "median-28": 8.65
           },
-          "mae_skill_vs_persistence": 0.233
+          "mae_skill_vs_persistence": 0.238
         }
       }
     }
