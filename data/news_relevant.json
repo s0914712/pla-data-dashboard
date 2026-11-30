@@ -49950,5 +49950,29 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "CN",
+    "country2": null,
+    "sentiment_score": 0.5,
+    "sentiment_label": "positive",
+    "extracted_data": {
+      "US_Taiwan_interaction": "",
+      "Military_exercise": "",
+      "Foreign_battleship": "",
+      "Political_statement": ""
+    },
+    "confidence": 0.9,
+    "original_article": {
+      "date": "2026-11-30",
+      "title": "【甜！#军营集体婚礼来了#】近日，东部战区空军某部联合驻地政府共同举办“红旗见证·爱在蓝天”军营集体...",
+      "content": "【甜！#军营集体婚礼来了#】近日，东部战区空军某部联合驻地政府共同举办“红旗见证·爱在蓝天”军营集体婚礼，51对新人在军旗的见证下，许下相守一生的爱情誓言。（梁丰、陆洋）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5370952809709952",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
