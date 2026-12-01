@@ -49974,5 +49974,195 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "#东部熄灯号#一朝戎装，一生荣光。#阅海峡#",
+      "content": "#东部熄灯号#一朝戎装，一生荣光。#阅海峡#",
+      "url": "https://m.weibo.cn/detail/5371435993534114",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "【#卸下警衔告别警营#】11月30日，武警福建总队南平支队隆重举行2026年度冬季士兵退役仪式。这批...",
+      "content": "【#卸下警衔告别警营#】11月30日，武警福建总队南平支队隆重举行2026年度冬季士兵退役仪式。这批在执勤一线坚守岗位16年的老兵，郑重向警旗告别，带着一身荣光离开火热警营，踏上返乡归途。（毛胤德、吴双磊）#退伍季#",
+      "url": "https://m.weibo.cn/detail/5371360495796949",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "【#欢送退役士兵离队#】12月1日，第71集团军某旅在车站为冬季退役士兵举行欢送仪式。站台上，老兵们...",
+      "content": "【#欢送退役士兵离队#】12月1日，第71集团军某旅在车站为冬季退役士兵举行欢送仪式。站台上，老兵们背起行囊，满含热泪与昔日战友一一拥抱告别。列车即将启动，带着军营的淬炼与不变的本色，他们将奔赴人生新的战场，再创辉煌。（宋方武、王松宇、汪益萱）#退伍季#",
+      "url": "https://m.weibo.cn/detail/5371345396565449",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "【#队列会操气场全开#】近日，东部战区海军某部组织队列会操评比。会操现场，官兵精神饱满、姿态端正，充...",
+      "content": "【#队列会操气场全开#】近日，东部战区海军某部组织队列会操评比。会操现场，官兵精神饱满、姿态端正，充分展现了军人过硬的军事素养和良好的作风形象。（范秋虹、刘星宇）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5371315197837443",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "【#卸下戎装光荣启程#】11月30日，东部战区空军某场站隆重举行2026年度冬季士兵退役仪式。全体官...",
+      "content": "【#卸下戎装光荣启程#】11月30日，东部战区空军某场站隆重举行2026年度冬季士兵退役仪式。全体官兵整齐列队，为即将踏上新征程的老兵送行。退役老兵们身披绶带、胸戴红花，面向军旗庄严敬礼。“若有战，召必回！”铿锵誓言在会场久久回荡。（陈佩铭、杜永豪） #退伍季#",
+      "url": "https://m.weibo.cn/detail/5371300098606083",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "【#戎装虽卸使命犹在#】11月30日，东部战区海军航空兵某部隆重举行2026年度冬季士兵退役仪式。退...",
+      "content": "【#戎装虽卸使命犹在#】11月30日，东部战区海军航空兵某部隆重举行2026年度冬季士兵退役仪式。退役士兵们佩戴“光荣退役”绶带，怀揣对军营的深深眷恋，以最标准的姿势最后一次向军旗敬礼。从军营到社会，变的是角色，不变的是初心，他们将在人生的新战场上继续闪耀光芒。（周春泽、余旻洋）  ...全文",
+      "url": "https://m.weibo.cn/detail/5371284998325819",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "【#若有战召必回#】11月30日，第71集团军“临汾旅”隆重举行2026年冬季士兵退役仪式。一声令下...",
+      "content": "【#若有战召必回#】11月30日，第71集团军“临汾旅”隆重举行2026年冬季士兵退役仪式。一声令下，服役期满的老兵们以最后一个军礼告别军旗，告别热爱的军营与亲爱的战友。从“临汾旅”走出的兵，骨子里刻着荣誉，行囊里装着忠诚。若有战，召必回！（肖志勇、廖鹏） #退役不褪色#",
+      "url": "https://m.weibo.cn/detail/5371269899617109",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "【#冬季退役老兵向军旗告别#】11月30日，东部战区海军某大队隆重举行冬季军人退役仪式。退役老兵整齐...",
+      "content": "【#冬季退役老兵向军旗告别#】11月30日，东部战区海军某大队隆重举行冬季军人退役仪式。退役老兵整齐列队，面向军旗敬上最后一个军礼。朝夕相伴的战友为他们卸下肩章、领花，滚烫的嘱托藏在无言的凝望里。（王贺秋、王永超、臧友森、杨晓慧） #退役不褪色#",
+      "url": "https://m.weibo.cn/detail/5371254799340290",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "【#老兵向军旗告别#】寒风瑟瑟，驼铃声响，又到退伍季。11月30日，第71集团军“朱德警卫团”举行2...",
+      "content": "【#老兵向军旗告别#】寒风瑟瑟，驼铃声响，又到退伍季。11月30日，第71集团军“朱德警卫团”举行2026年度冬季士兵向军旗告别仪式。退伍老兵们胸戴红花、身披绶带，满怀深情向军旗敬上最后一个军礼。（宋方武、王松宇、汪益萱） #若有战召必回#",
+      "url": "https://m.weibo.cn/detail/5371239700628644",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-01",
+      "title": "#直击东部战区练兵备战现场# 【#全要素实战化演练登场#】近日，无锡联勤保障中心某部组织全要素全流程...",
+      "content": "#直击东部战区练兵备战现场# 【#全要素实战化演练登场#】近日，无锡联勤保障中心某部组织全要素全流程野外实战化综合演练，全面检验官兵专业协同能力和分队战术水平。（詹大海、杨文华、何黄圣娴）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5371224600348413",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
