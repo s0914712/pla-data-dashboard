@@ -1,15 +1,15 @@
 {
-  "last_update": "2026-11-30T08:17:41.477735",
+  "last_update": "2026-12-01T16:08:49.988144",
   "stats": {
-    "timestamp": "2026-11-30T08:15:20.246467",
+    "timestamp": "2026-12-01T16:01:35.529222",
     "days_back": 7,
     "sources": {
       "cna": {
-        "scraped": 14,
+        "scraped": 16,
         "status": "success"
       },
       "xinhua": {
-        "scraped": 11,
+        "scraped": 13,
         "status": "success"
       },
       "weibo": {
@@ -18,13 +18,13 @@
       }
     },
     "deduplication": {
-      "before": 35,
-      "after": 31,
-      "removed": 4
+      "before": 39,
+      "after": 39,
+      "removed": 0
     },
     "classification": {
-      "total": 31,
-      "relevant": 21,
+      "total": 39,
+      "relevant": 0,
       "status": "success"
     },
     "naval_transits": {
