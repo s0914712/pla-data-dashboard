@@ -50221,5 +50221,81 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-02",
+      "title": "#东部战区位东海相关空域战备巡航#【东部战区新闻发言人就战区部队位东海相关空域战备巡航行动发表谈话】...",
+      "content": "#东部战区位东海相关空域战备巡航#【东部战区新闻发言人就战区部队位东海相关空域战备巡航行动发表谈话】东部战区新闻发言人徐承华陆军大校表示，近日，中国人民解放军#东部战区#组织军机位东海相关空域开展战备巡航，这是对日方近期一系列侵权挑衅活动的必要回应。战区部队时刻保持高度戒备，坚决捍卫 ...全文",
+      "url": "https://m.weibo.cn/detail/5371735746547111",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-02",
+      "title": "#东部熄灯号#掌中放飞鹰眼，洞穿战场迷雾。#阅海峡#",
+      "content": "#东部熄灯号#掌中放飞鹰眼，洞穿战场迷雾。#阅海峡#",
+      "url": "https://m.weibo.cn/detail/5371798381662162",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-02",
+      "title": "【#新兵入连授枪#】初冬时节，东部战区海军航空兵某部警卫连组织新兵入连暨授枪仪式。全体官兵整齐列阵、...",
+      "content": "【#新兵入连授枪#】初冬时节，东部战区海军航空兵某部警卫连组织新兵入连暨授枪仪式。全体官兵整齐列阵、士气高昂，秋季入伍新兵郑重从老兵手中接过钢枪，肩负起保家卫国重任。（周春泽、余旻洋）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5371677585966377",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-02",
+      "title": "#直击东部战区练兵备战现场#【#锤炼特情处置及电磁侦搜能力#】近日，东部战区空军某部组织机动补网演练...",
+      "content": "#直击东部战区练兵备战现场#【#锤炼特情处置及电磁侦搜能力#】近日，东部战区空军某部组织机动补网演练，全面锤炼部队特情处置及电磁侦搜能力。（褚文聪、李星雨、马池、董昊）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5371586988476005",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
