@@ -50449,5 +50449,100 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "【#送法进军营#】12月4日，是第十三个#国家宪法日#，浙江永康市人武部联合市司法局走进民兵训练基地...",
+      "content": "【#送法进军营#】12月4日，是第十三个#国家宪法日#，浙江永康市人武部联合市司法局走进民兵训练基地，开展“送法进军营”活动。活动现场，工作人员围绕《宪法》知识、军人军属法律援助等“以案释法”，并针对官兵关心的婚姻家庭、民间借贷、优抚待遇等问题一对一答疑，还向官兵赠送了《宪法》《国防法 ...全文",
+      "url": "https://m.weibo.cn/detail/5372326863438803",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "【#新兵下连启新程#】近日，东部战区空军某场站隆重举行2026年度秋季新兵下连仪式。身着崭新迷彩的新...",
+      "content": "【#新兵下连启新程#】近日，东部战区空军某场站隆重举行2026年度秋季新兵下连仪式。身着崭新迷彩的新兵们军容严整、身姿挺拔，眼神里满是对军营的憧憬与坚毅。他们怀揣着保家卫国的赤诚初心，为场站注入了蓬勃的青春力量。（吴宇彬、李潇钒、李奇勋）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5372311764206008",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-03",
+      "title": "#东部熄灯号#迷彩融进绿野，利刃静待出鞘。#阅海峡#",
+      "content": "#东部熄灯号#迷彩融进绿野，利刃静待出鞘。#阅海峡#",
+      "url": "https://m.weibo.cn/detail/5372160769007634",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-03",
+      "title": "【#新兵下连# 】近日，东部战区空军某部举行2026年度秋季入伍新兵下连仪式。新兵们目光如炬、士气昂...",
+      "content": "【#新兵下连# 】近日，东部战区空军某部举行2026年度秋季入伍新兵下连仪式。新兵们目光如炬、士气昂扬，老兵们列队鼓掌、夹道相迎。随着他们正式下连，两年甚至更长的军旅生涯真正开始了。他们将在军营淬火成钢，创造人生新的辉煌。（陆李祥、黄之涵、刘程远、刘德凯）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5372039973834039",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-03",
+      "title": "【#司号员集训登场# 】近日，第73集团军某旅开展司号员专项集训。集训聚焦号谱识记、吹奏技巧等内容，...",
+      "content": "【#司号员集训登场# 】近日，第73集团军某旅开展司号员专项集训。集训聚焦号谱识记、吹奏技巧等内容，采取精讲示范、互学互练、逐个过关的方式，以练促学、以考促训，提升司号员的业务本领。（胥书畅、黎潇庭）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5371949376342481",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
