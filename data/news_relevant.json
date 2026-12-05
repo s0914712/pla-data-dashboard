@@ -50582,5 +50582,138 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "#东部熄灯号#金号聚成同心圆，吹响胜战最强音。#阅海峡#",
+      "content": "#东部熄灯号#金号聚成同心圆，吹响胜战最强音。#阅海峡#",
+      "url": "https://m.weibo.cn/detail/5372523157136268",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "【#海警送法进校园#】在12月4日第十三个#国家宪法日#，泉州海警局普法宣讲队走进南安市延平中学。执...",
+      "content": "【#海警送法进校园#】在12月4日第十三个#国家宪法日#，泉州海警局普法宣讲队走进南安市延平中学。执法员结合校园生活实际，围绕宪法常识、青少年权利义务、校园安全等展开授课，通过互动问答调动学法积极性。现场举行了宪法主题签名仪式，课后向学生分发宣传单。这场生动的法治课堂，有效提升了学生的 ...全文",
+      "url": "https://m.weibo.cn/detail/5372417519651095",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "【#宪法宣传进军营#】今天是#国家宪法日#，东部战区海军某部开展宪法宣传教育系列活动，通过集中授课、...",
+      "content": "【#宪法宣传进军营#】今天是#国家宪法日#，东部战区海军某部开展宪法宣传教育系列活动，通过集中授课、条文解读、案例警示、交流研讨等形式，引导官兵深入学习《宪法》，明晰军人法定职责义务，牢固树立法治思维。（张方海、孙柳飞）#宪法宣传周#",
+      "url": "https://m.weibo.cn/detail/5372402360915794",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "【#惠山讲堂学宪法#】近日，无锡市惠山区人武部举行“宪法宣传周”启动仪式。活动依托“惠山讲堂”平台，...",
+      "content": "【#惠山讲堂学宪法#】近日，无锡市惠山区人武部举行“宪法宣传周”启动仪式。活动依托“惠山讲堂”平台，组织有法律相关工作背景的文职人员，围绕“弘扬宪法精神 培育法治素养”主题，结合岗位职责为全体人员授课。官兵们在学习中强化依法履职、依法办事的意识和能力。（杜铭鸿）",
+      "url": "https://m.weibo.cn/detail/5372387266134867",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "【#法治护航部队发展#】近日，东部战区空军某部组织开展“宪法宣传周”系列法治宣传教育活动。官兵深入学...",
+      "content": "【#法治护航部队发展#】近日，东部战区空军某部组织开展“宪法宣传周”系列法治宣传教育活动。官兵深入学习宪法精神，结合日常战备训练，不断提升依法履职、依法带兵、依法办事的能力水平，切实将法治观念转化为推动部队高质量发展的坚实保障。（郑瑞晨、柳兴、琚伟伦）",
+      "url": "https://m.weibo.cn/detail/5372372170836887",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "【#宪法宣传进战位#】第十三个#国家宪法日#之际，东部战区海军航空兵某场站开展形式多样的宪法学习宣传...",
+      "content": "【#宪法宣传进战位#】第十三个#国家宪法日#之际，东部战区海军航空兵某场站开展形式多样的宪法学习宣传活动。官兵们利用新媒体平台进行“沉浸式”线上学习，重温警示教育场所强化法治体验，并设置普法展板。训练间隙，官兵们围绕宪法知识开展讨论交流，在互动中筑牢法治信仰。（虞建伟、冯化坤、吴剑涛 ...全文",
+      "url": "https://m.weibo.cn/detail/5372357063216881",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-04",
+      "title": "#国家宪法日#【#宪法宣传周#】近日，第73集团军某旅开展“宪法宣传周”系列活动，通过形式多样的普法...",
+      "content": "#国家宪法日#【#宪法宣传周#】近日，第73集团军某旅开展“宪法宣传周”系列活动，通过形式多样的普法宣传，引导全体官兵学宪法、守宪法、用宪法，让宪法精神在军营落地生根，进一步增强官兵法治思维和依法履职能力。（胥书畅）",
+      "url": "https://m.weibo.cn/detail/5372342597584398",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
