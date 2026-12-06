@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-05 10:17:27",
+  "generated_at": "2026-12-06 09:59:09",
   "threshold": 20,
-  "base_rate": 0.1322,
+  "base_rate": 0.1295,
   "alert_cutoff": 0.3,
   "gates": {
     "min_n": 30,
@@ -11,87 +11,87 @@
   "note": "高架次為稀有事件（基準約 11%），正樣本少於 10 個時 Brier/AUC 不可信",
   "daily": {
     "new": {
-      "date": "2026-12-02",
-      "prob": 0.057,
-      "actual": 7.0,
+      "date": "2026-12-06",
+      "prob": 0.089,
+      "actual": 2.0,
       "threshold": 20,
       "alerted": false,
       "happened": false,
       "outcome": "correct_quiet"
     },
     "legacy": {
-      "date": "2026-12-05",
-      "prob": 0.254,
-      "actual": 23.0,
+      "date": "2026-12-06",
+      "prob": 0.41,
+      "actual": 2.0,
       "threshold": 20,
-      "alerted": false,
-      "happened": true,
-      "outcome": "miss"
+      "alerted": true,
+      "happened": false,
+      "outcome": "false_alarm"
     }
   },
   "models": {
     "new": {
       "label": "SurgeForecaster 3.0.0",
-      "n": 119,
+      "n": 120,
       "n_positive": 16,
       "enough": true,
       "enough_auc": true,
       "window": [
         "2026-07-27",
-        "2026-12-02"
+        "2026-12-06"
       ],
       "alert_cutoff": 0.3,
-      "mean_prob": 0.1121,
-      "observed_rate": 0.1345,
-      "calibration_ratio": 0.8338,
+      "mean_prob": 0.1119,
+      "observed_rate": 0.1333,
+      "calibration_ratio": 0.8394,
       "alerts": 3,
       "hits": 2,
       "false_alarms": 1,
       "misses": 14,
       "precision": 0.6667,
       "recall": 0.125,
-      "alert_rate": 0.0252,
-      "brier": 0.1123,
-      "brier_base": 0.1164,
-      "brier_skill": 0.0349,
-      "roc_auc": 0.6056,
-      "pr_auc": 0.2945
+      "alert_rate": 0.025,
+      "brier": 0.1114,
+      "brier_base": 0.1156,
+      "brier_skill": 0.0356,
+      "roc_auc": 0.6064,
+      "pr_auc": 0.294
     },
     "legacy": {
       "label": "CatBoost 2.8.0",
-      "n": 125,
+      "n": 126,
       "n_positive": 17,
       "enough": true,
       "enough_auc": true,
       "window": [
         "2026-07-31",
-        "2026-12-05"
+        "2026-12-06"
       ],
       "alert_cutoff": 0.3,
-      "mean_prob": 0.3318,
-      "observed_rate": 0.136,
-      "calibration_ratio": 2.4394,
-      "alerts": 62,
+      "mean_prob": 0.3324,
+      "observed_rate": 0.1349,
+      "calibration_ratio": 2.4635,
+      "alerts": 63,
       "hits": 12,
-      "false_alarms": 50,
+      "false_alarms": 51,
       "misses": 5,
-      "precision": 0.1935,
+      "precision": 0.1905,
       "recall": 0.7059,
-      "alert_rate": 0.496,
-      "brier": 0.1604,
-      "brier_base": 0.1175,
-      "brier_skill": -0.3651,
-      "roc_auc": 0.6552,
-      "pr_auc": 0.2596
+      "alert_rate": 0.5,
+      "brier": 0.1605,
+      "brier_base": 0.1167,
+      "brier_skill": -0.3748,
+      "roc_auc": 0.6525,
+      "pr_auc": 0.2575
     }
   },
   "calibration": {
     "new": [
       {
         "range": "0-10%",
-        "n": 61,
-        "mean_prob": 0.0621,
-        "observed_rate": 0.0984
+        "n": 62,
+        "mean_prob": 0.0625,
+        "observed_rate": 0.0968
       },
       {
         "range": "10-20%",
@@ -133,9 +133,9 @@
       },
       {
         "range": "30-50%",
-        "n": 39,
-        "mean_prob": 0.381,
-        "observed_rate": 0.1538
+        "n": 40,
+        "mean_prob": 0.3817,
+        "observed_rate": 0.15
       },
       {
         "range": "50-100%",
@@ -149,30 +149,30 @@
     "weekly": {
       "new": {
         "days": 7,
-        "n": 7,
-        "n_positive": 1,
+        "n": 4,
+        "n_positive": 0,
         "alerts": 0,
         "hits": 0,
-        "misses": 1,
-        "mean_prob": 0.0721,
-        "observed_rate": 0.1429,
-        "max_prob": 0.163,
-        "max_actual": 33.0,
+        "misses": 0,
+        "mean_prob": 0.057,
+        "observed_rate": 0.0,
+        "max_prob": 0.089,
+        "max_actual": 7.0,
         "point": {
-          "n": 7,
-          "mae": 6.44,
-          "rmse": 11.45,
-          "bias": -3.87,
-          "pin90": 4.77,
-          "cov90": 0.857,
-          "width": 20.3,
+          "n": 4,
+          "mae": 2.55,
+          "rmse": 2.63,
+          "bias": -0.8,
+          "pin90": 1.59,
+          "cov90": 1.0,
+          "width": 20.8,
           "bias_convention": "predicted_minus_actual",
           "baselines": {
-            "persistence": 10.71,
-            "EMA-14": 7.64,
-            "median-28": 6.93
+            "persistence": 7.0,
+            "EMA-14": 3.63,
+            "median-28": 2.12
           },
-          "mae_skill_vs_persistence": 0.398
+          "mae_skill_vs_persistence": 0.636
         }
       },
       "legacy": {
@@ -182,55 +182,55 @@
         "alerts": 3,
         "hits": 0,
         "misses": 1,
-        "mean_prob": 0.2993,
+        "mean_prob": 0.2995,
         "observed_rate": 0.1667,
-        "max_prob": 0.409,
+        "max_prob": 0.41,
         "max_actual": 23.0,
         "point": {
           "n": 6,
-          "mae": 6.2,
-          "rmse": 8.71,
-          "bias": -4.2,
-          "pin90": 4.78,
-          "cov90": 0.5,
-          "width": 10.1,
+          "mae": 6.08,
+          "rmse": 8.65,
+          "bias": -4.32,
+          "pin90": 4.77,
+          "cov90": 0.667,
+          "width": 12.8,
           "bias_convention": "predicted_minus_actual",
           "baselines": {
-            "persistence": 10.4,
-            "EMA-14": 5.82,
-            "median-28": 6.33
+            "persistence": 8.0,
+            "EMA-14": 5.61,
+            "median-28": 5.75
           },
-          "mae_skill_vs_persistence": 0.404
+          "mae_skill_vs_persistence": 0.24
         }
       }
     },
     "monthly": {
       "new": {
         "days": 30,
-        "n": 28,
-        "n_positive": 6,
-        "alerts": 3,
-        "hits": 2,
-        "misses": 4,
-        "mean_prob": 0.1425,
-        "observed_rate": 0.2143,
-        "max_prob": 0.4,
-        "max_actual": 49.0,
+        "n": 25,
+        "n_positive": 3,
+        "alerts": 0,
+        "hits": 0,
+        "misses": 3,
+        "mean_prob": 0.1104,
+        "observed_rate": 0.12,
+        "max_prob": 0.261,
+        "max_actual": 33.0,
         "point": {
-          "n": 28,
-          "mae": 7.2,
-          "rmse": 11.2,
-          "bias": -1.75,
-          "pin90": 4.3,
-          "cov90": 0.821,
-          "width": 23.8,
+          "n": 25,
+          "mae": 6.23,
+          "rmse": 9.43,
+          "bias": -0.96,
+          "pin90": 3.5,
+          "cov90": 0.88,
+          "width": 23.2,
           "bias_convention": "predicted_minus_actual",
           "baselines": {
-            "persistence": 10.54,
-            "EMA-14": 8.83,
-            "median-28": 7.68
+            "persistence": 9.6,
+            "EMA-14": 7.73,
+            "median-28": 5.56
           },
-          "mae_skill_vs_persistence": 0.317
+          "mae_skill_vs_persistence": 0.351
         }
       },
       "legacy": {
@@ -240,25 +240,25 @@
         "alerts": 13,
         "hits": 1,
         "misses": 3,
-        "mean_prob": 0.3111,
+        "mean_prob": 0.3024,
         "observed_rate": 0.1379,
-        "max_prob": 0.664,
+        "max_prob": 0.477,
         "max_actual": 33.0,
         "point": {
           "n": 29,
-          "mae": 6.55,
-          "rmse": 9.76,
-          "bias": -3.12,
-          "pin90": 4.52,
-          "cov90": 0.552,
-          "width": 9.1,
+          "mae": 6.42,
+          "rmse": 9.67,
+          "bias": -3.25,
+          "pin90": 4.51,
+          "cov90": 0.586,
+          "width": 9.5,
           "bias_convention": "predicted_minus_actual",
           "baselines": {
-            "persistence": 9.36,
-            "EMA-14": 7.86,
-            "median-28": 6.07
+            "persistence": 9.46,
+            "EMA-14": 7.63,
+            "median-28": 6.0
           },
-          "mae_skill_vs_persistence": 0.3
+          "mae_skill_vs_persistence": 0.322
         }
       }
     }
@@ -280,7 +280,7 @@
       "model": "舊模型",
       "severity": "warn",
       "code": "calibration_drift",
-      "message": "舊模型機率系統性高估 2.4 倍（平均預告 33%／實際 14%）"
+      "message": "舊模型機率系統性高估 2.5 倍（平均預告 33%／實際 13%）"
     },
     {
       "model": "舊模型",
