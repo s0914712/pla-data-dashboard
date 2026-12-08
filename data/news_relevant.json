@@ -50848,5 +50848,81 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-08",
+      "title": "【#书香军营砺初心#】近日，东部战区海军航空兵某部举办了一场别开生面的读书分享会。官兵通过情景再现、...",
+      "content": "【#书香军营砺初心#】近日，东部战区海军航空兵某部举办了一场别开生面的读书分享会。官兵通过情景再现、旁白渲染、歌舞表演等形式，鲜活呈现了《共产党宣言》《红岩》等经典书籍的动人章节。活动以讲述王伟英雄事迹收尾，现场掌声不断，引发官兵强烈情感共鸣。（余彦乐、李泽坤、卢炫铭、蒋和安、张昕 ...全文",
+      "url": "https://m.weibo.cn/detail/5373851912898048",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-08",
+      "title": "【#营门卫士硬核出击#】近日，东部战区空军某部邀请驻地公安特警队为警卫连开展营门应急处突训练作示范，...",
+      "content": "【#营门卫士硬核出击#】近日，东部战区空军某部邀请驻地公安特警队为警卫连开展营门应急处突训练作示范，提升官兵“快速响应、高效处置”的能力。（张英健、陈超、孙炎、卢宇杰）#当兵就要练练练#",
+      "url": "https://m.weibo.cn/detail/5373761315406336",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-07",
+      "title": "#东部熄灯号# 铁翼为笔，书写安宁。#阅海峡#（王振泽提供）",
+      "content": "#东部熄灯号# 铁翼为笔，书写安宁。#阅海峡#（王振泽提供）",
+      "url": "https://m.weibo.cn/detail/5373610320724623",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-07",
+      "title": "【#大雪练兵海报发布#】大雪满弓刀，铁甲斗严寒。今天是二十四节气中的#大雪#，此时朔风凛冽，寒意愈浓...",
+      "content": "【#大雪练兵海报发布#】大雪满弓刀，铁甲斗严寒。今天是二十四节气中的#大雪#，此时朔风凛冽，寒意愈浓，正是迎寒砺兵、淬炼本领的好时节。一组海报，带你直击官兵风雪练兵的火热场景。（汪晓锋、孙中昊、高博、廖鹏）#二十四节气#",
+      "url": "https://m.weibo.cn/detail/5373549922487336",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
