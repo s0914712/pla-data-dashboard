@@ -50924,5 +50924,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-08",
+      "title": "国防部：美方应慎之又慎处理台湾问题",
+      "content": "手机版 网站无障碍 PC版本 首页 学习进行时 高层 时政 人事 国际 财经 网评 港澳 台湾 思客智库 全球连线 教育 科技 科创 量子 体育 文化 健康 军事 访谈 视频 图片 政务 应急 法律 中央文件 手机版 网站地图 学习进行时 高层 时政 人事 国际 财经 网评 港澳 台湾 思客智库 全球连线 教育 科技 科创 量子 体育 文化 书画 健康 军事 访谈 视频 图片 政务 应急 法律 中央文件 金融 汽车 食品 人居 信息化 数字经济 学术中国 乡村振兴 银龄 溯源中国 城市 旅游 能源 会展 彩票 娱乐 时尚 悦读 公益 一带一路 亚太网 上市公司 文化产业 地方频道 北京 天津 河北 山西 辽宁 吉林 上海 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 重庆 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆 内蒙古 黑龙江 多语种频道 English Español Français عربى Русский язык 日本語 한국어 Deutsch Português ENGLISH English Español Français عرب",
+      "url": "https://www.news.cn/tw/20261208/8b34fd125bd8449f84d577a9ca402987/c.html",
+      "source": "xinhua",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-07",
+      "title": "宋涛会见2026两岸企业家峰会年会与会台湾企业家代表",
+      "content": "宋涛表示，无论岛内政局如何变化，都改变不了两岸同属一个中国的台海现状，改变不了两岸关系的基本格局和发展方向，更阻挡不了祖国必然统一的历史大势。我们将全面贯彻落实习近平总书记关于对台工作的重要论述，与广大台湾同胞携手同心、和衷共济，共同壮大中华民族经济，共同创造中华民族绵长福祉，共同完成祖国统一、民族复兴的千秋伟业。 峰会台湾方面理事长刘兆玄等台湾企业家表示，大陆经济具备强大的内生动力与抗风险韧性，将把握“十五五”机遇，积极参与现代化产业体系建设，与大陆企业家携手共创两岸美好未来。",
+      "url": "https://www.news.cn/tw/20261207/af8c34e84ac8462594b70cf174336f9a/c.html",
+      "source": "xinhua",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-08",
+      "title": "统计显示：台湾连续7个月突破通胀警戒线",
+      "content": "据“主计总处”统计，11月扣除蔬果、能源后的核心CPI年增2.31%。累计今年前11个月，CPI平均年增率达2.04%，核心CPI则达2.18%，其中商品类价格涨1.62%，服务类价格涨2.41%。 11月CPI的7大类变动，以交通及通讯类涨4.68%，增幅最显著，主因是国际油价相较去年同月仍高，油料费上涨14.32%，机票也因国际航线燃油附加费及机场服务费调涨，上涨14.34%。其次为教养娱乐类3.22%、食物类2.48%、居住类2.12%、杂项类1.64%，医药保健类及衣着类则分别上涨0.86%、0.79%。 此外，生产者物价指数（PPI）同比上涨20.14%，美元计价之进、出口物价指数（IPI、EPI）分别同比上涨24.55%、24.96%。",
+      "url": "https://www.news.cn/tw/20261208/e890d3061f894f0aa8984bbbe65d6ed9/c.html",
+      "source": "xinhua",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
