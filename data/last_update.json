@@ -1,15 +1,15 @@
 {
-  "last_update": "2026-12-07T08:04:51.235721",
+  "last_update": "2026-12-08T10:58:12.230092",
   "stats": {
-    "timestamp": "2026-12-07T08:02:29.982892",
+    "timestamp": "2026-12-08T10:55:25.064809",
     "days_back": 7,
     "sources": {
       "cna": {
-        "scraped": 26,
+        "scraped": 27,
         "status": "success"
       },
       "xinhua": {
-        "scraped": 15,
+        "scraped": 16,
         "status": "success"
       },
       "weibo": {
@@ -18,12 +18,12 @@
       }
     },
     "deduplication": {
-      "before": 52,
-      "after": 52,
+      "before": 54,
+      "after": 54,
       "removed": 0
     },
     "classification": {
-      "total": 52,
+      "total": 54,
       "relevant": 0,
       "status": "success"
     },
