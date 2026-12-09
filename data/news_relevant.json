@@ -50981,5 +50981,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-09",
+      "title": "【#国防教育专题课进校园#】近日，江苏省无锡市惠山区人武部讲师团走进锡中实验学校第三小学，为师生带去...",
+      "content": "【#国防教育专题课进校园#】近日，江苏省无锡市惠山区人武部讲师团走进锡中实验学校第三小学，为师生带去一堂国防教育专题课。讲师以“无畏的蓝天探路者”为题，生动讲述了国产直升机发展历程，以及试飞员的感人故事。（杜铭鸿、于留平）",
+      "url": "https://m.weibo.cn/detail/5374214300238161",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-09",
+      "title": "#直击东部战区练兵备战现场#【#锤炼多军兵种联合立体投送能力#】近日，东部战区海军航空兵某部联合陆军...",
+      "content": "#直击东部战区练兵备战现场#【#锤炼多军兵种联合立体投送能力#】近日，东部战区海军航空兵某部联合陆军、空军某部开展跨昼夜伞降训练，全面锤炼多军兵种联合立体投送能力。（侯天白、王振泽、叶成浩、杨涛、宋皓、徐廷轩）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5374123703273675",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-08",
+      "title": "#东部熄灯号#吼出男儿血性，握紧胜战钢枪。#阅海峡#（周春泽提供）",
+      "content": "#东部熄灯号#吼出男儿血性，握紧胜战钢枪。#阅海峡#（周春泽提供）",
+      "url": "https://m.weibo.cn/detail/5373972708590433",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
