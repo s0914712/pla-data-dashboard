@@ -59867,5 +59867,81 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-10",
+      "title": "#东部熄灯号#把繁华留在身后，将锋芒藏进黑夜。#阅海峡#（叶成浩提供）",
+      "content": "#东部熄灯号#把繁华留在身后，将锋芒藏进黑夜。#阅海峡#（叶成浩提供）",
+      "url": "https://m.weibo.cn/detail/5374697484584535",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-10",
+      "title": "【#仪式教育励兵心#】近日，第71集团军某旅组织2026年度秋季新兵参观旅队红色文化场所，让新战友在...",
+      "content": "【#仪式教育励兵心#】近日，第71集团军某旅组织2026年度秋季新兵参观旅队红色文化场所，让新战友在回望历史中汲取奋进力量，完成身份与心态的双重转变。（严子昌、胡庆峰）#新兵下连#",
+      "url": "https://m.weibo.cn/detail/5374576688366064",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-10",
+      "title": "【#野战食品实吃实训#】近日，东部战区海军某综合仓库立足野战环境，组织野战食品“实吃实训”，探索实战...",
+      "content": "【#野战食品实吃实训#】近日，东部战区海军某综合仓库立足野战环境，组织野战食品“实吃实训”，探索实战条件下的饮食保障方法。（黄和聪） #军营生活#",
+      "url": "https://m.weibo.cn/detail/5374486091137752",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-09",
+      "title": "#东部熄灯号#伞花蔽夜空，奇兵从天降。#阅海峡#（侯天白提供）",
+      "content": "#东部熄灯号#伞花蔽夜空，奇兵从天降。#阅海峡#（侯天白提供）",
+      "url": "https://m.weibo.cn/detail/5374335096982647",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
