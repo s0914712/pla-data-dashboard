@@ -51361,5 +51361,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-11",
+      "title": "#东部熄灯号#俯瞰山河无死角，静待敌踪现真形。#阅海峡#（胡庆峰提供）",
+      "content": "#东部熄灯号#俯瞰山河无死角，静待敌踪现真形。#阅海峡#（胡庆峰提供）",
+      "url": "https://m.weibo.cn/detail/5375059872193713",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-11",
+      "title": "【#深入学习贯彻党的二十届五中全会精神#】近日，第71集团军“临汾旅”党委抓实党委领学、分层研学、战...",
+      "content": "【#深入学习贯彻党的二十届五中全会精神#】近日，第71集团军“临汾旅”党委抓实党委领学、分层研学、战位践学，持续兴起学习贯彻党的二十届五中全会精神热潮。官兵们在深学细悟中凝聚思想共识，将学习成果转化为练兵备战的强劲动力。（肖志勇、常军、廖鹏）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5374939076493555",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-11",
+      "title": "#直击东部战区练兵备战现场#【#赛场亮剑淬硬功#】近日，东部战区陆军某部军体运动会火热开赛。参赛官兵...",
+      "content": "#直击东部战区练兵备战现场#【#赛场亮剑淬硬功#】近日，东部战区陆军某部军体运动会火热开赛。参赛官兵围绕参谋技能、田径竞技、团体协作、体能比拼四大类项目展开激烈角逐，展示练兵成效。（朱万福、丁兴军、许文强）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5374848479003577",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
