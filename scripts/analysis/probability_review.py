@@ -441,7 +441,7 @@ def build(new_df, legacy_df, br, threshold=THRESHOLD, series=None):
             "legacy": daily_review(legacy_df, br, threshold),
         },
         "models": {
-            "new": dict(label="SurgeForecaster 3.3.0", **new_m),
+            "new": dict(label="SurgeForecaster 3.4.0", **new_m),
             "legacy": dict(label="CatBoost 2.8.0", **old_m),
         },
         "calibration": {

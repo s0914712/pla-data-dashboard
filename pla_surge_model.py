@@ -192,6 +192,11 @@ def build_features(series, horizon, threshold=SURGE_THRESHOLD, exog=None):
 
     is_surge = (p >= threshold).fillna(False)
     o["days_since_surge"] = (~is_surge).groupby(is_surge.cumsum()).cumcount()
+    gap_t = o["days_since_surge"] + horizon
+    o["surge_gap_log"] = np.log1p(np.clip(gap_t, 0, 60))
+    o["surge_spillover"] = (gap_t == 1).astype(float)
+    o["surge_cooldown_2_4"] = ((gap_t >= 2) & (gap_t <= 4)).astype(float)
+    o["surge_rebound_5p"] = (gap_t >= 5).astype(float)
     o["surge_run"] = is_surge_f.rolling(3, min_periods=1).sum()
     o["ratio_7_56"] = o["ma7"] / (o["ma56"] + 1)
     o["mx7_vs_ma28"] = o["mx7"] / (o["ma28"] + 1)
@@ -204,6 +209,9 @@ def build_features(series, horizon, threshold=SURGE_THRESHOLD, exog=None):
     o["dow"] = target_dates.dayofweek
     o["dow_sin"] = np.sin(2 * np.pi * target_dates.dayofweek / 7)
     o["dow_cos"] = np.cos(2 * np.pi * target_dates.dayofweek / 7)
+    o["dow_quiet_sunmon"] = target_dates.dayofweek.isin([0, 6]).astype(float)
+    o["dow_peak_midweek"] = target_dates.dayofweek.isin([2, 3, 4]).astype(float)
+    o["patrol_window_elig"] = (1.0 - o["dow_quiet_sunmon"]) * (1.0 - o["surge_cooldown_2_4"])
     o["moy_sin"] = np.sin(2 * np.pi * target_dates.month / 12)
     o["moy_cos"] = np.cos(2 * np.pi * target_dates.month / 12)
 
@@ -297,6 +305,26 @@ def build_features(series, horizon, threshold=SURGE_THRESHOLD, exog=None):
                 o["wx_pressure_diff"] = (
                     wxt["pressure_msl_mean"].to_numpy(dtype=float)
                     - wxp["pressure_msl_mean"].to_numpy(dtype=float)
+                )
+            # 飛行當日 (target_date - 1，對應國防部 06:00 D-1 ~ 06:00 D 統計窗) 與警巡窗口互動特徵
+            if "precipitation_sum" in wx_cols:
+                prev_p = np.log1p(np.clip(wxp["precipitation_sum"].to_numpy(dtype=float), 0.0, None))
+                o["wx_prev_precip_log"] = prev_p
+                o["patrol_x_dry"] = o["patrol_window_elig"].to_numpy(dtype=float) / (
+                    1.0 + np.nan_to_num(prev_p, nan=0.0)
+                )
+            if "precipitation_hours" in wx_cols:
+                o["wx_prev_precip_hrs"] = wxp["precipitation_hours"].to_numpy(dtype=float)
+            if "cloud_cover_mean" in wx_cols:
+                o["wx_prev_cloud"] = wxp["cloud_cover_mean"].to_numpy(dtype=float)
+            if "fujian_sunshine_duration" in wx_cols:
+                o["wx_prev_fj_sun"] = wxp["fujian_sunshine_duration"].to_numpy(dtype=float) / 3600.0
+            if "wind_speed_10m_max" in wx_cols:
+                o["wx_prev_wind"] = wxp["wind_speed_10m_max"].to_numpy(dtype=float)
+            if "wx_vis_prev_log" in o.columns:
+                o["patrol_x_vis"] = (
+                    o["patrol_window_elig"].to_numpy(dtype=float)
+                    * o["wx_vis_prev_log"].to_numpy(dtype=float)
                 )
 
     o["_target"] = series.reindex(target_dates).values

@@ -180,6 +180,43 @@ class ModelTests(unittest.TestCase):
         m = psm.HorizonModel(1).fit(s)
         self.assertLess(m.surge_base_rate, 0.05)
 
+    def test_patrol_rhythm_and_flightday_weather_features(self):
+        idx = pd.date_range("2026-01-01", periods=30, freq="D")
+        vals = np.full(30, 5.0)
+        vals[10] = 25.0  # surge on 2026-01-11 (Sun)
+        s = pd.Series(vals, index=idx, name="y")
+        wx = pd.DataFrame({
+            "date": idx,
+            "precipitation_sum": np.arange(30, dtype=float),
+            "precipitation_hours": np.arange(30, dtype=float) * 0.5,
+            "cloud_cover_mean": np.full(30, 40.0),
+            "fujian_sunshine_duration": np.full(30, 18000.0),
+            "wind_speed_10m_max": np.full(30, 15.0),
+            "visibility_min": np.full(30, 10000.0),
+        })
+        exog = psm.build_exog_frame(weather_df=wx)
+        feat = psm.build_features(s, horizon=1, exog=exog)
+        # Origin = 2026-01-11 (surge day) -> target = 2026-01-12 (Mon, gap=1)
+        row_11 = feat.loc["2026-01-11"]
+        self.assertEqual(row_11["surge_spillover"], 1.0)
+        self.assertEqual(row_11["surge_cooldown_2_4"], 0.0)
+        self.assertEqual(row_11["dow_quiet_sunmon"], 1.0)
+        self.assertEqual(row_11["patrol_window_elig"], 0.0)
+        # Flight-day weather uses target_date - 1 (2026-01-11, index 10)
+        self.assertAlmostEqual(row_11["wx_prev_precip_log"], np.log1p(10.0), places=6)
+        self.assertAlmostEqual(row_11["wx_prev_fj_sun"], 5.0, places=6)
+        # Origin = 2026-01-13 (Tue, gap=3) -> target = 2026-01-14 (Wed)
+        row_13 = feat.loc["2026-01-13"]
+        self.assertEqual(row_13["surge_cooldown_2_4"], 1.0)
+        self.assertEqual(row_13["dow_peak_midweek"], 1.0)
+        self.assertEqual(row_13["patrol_window_elig"], 0.0)
+        # Origin = 2026-01-16 (Fri, gap=6) -> target = 2026-01-17 (Sat)
+        row_16 = feat.loc["2026-01-16"]
+        self.assertEqual(row_16["surge_rebound_5p"], 1.0)
+        self.assertEqual(row_16["patrol_window_elig"], 1.0)
+        self.assertGreater(row_16["patrol_x_vis"], 0.0)
+        self.assertGreater(row_16["patrol_x_dry"], 0.0)
+
 
 class WeatherMergeTests(unittest.TestCase):
     def test_merge_weather_frames_deduplicates_and_updates(self):

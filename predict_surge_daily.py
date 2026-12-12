@@ -49,7 +49,7 @@ from pla_surge_model import (
     to_daily_series,
 )
 
-MODEL_VERSION = "3.3.0-surge"
+MODEL_VERSION = "3.4.0-surge"
 PREDICTION_DAYS = 7
 
 SORTIES_LOCAL = "data/JapanandBattleship.csv"
