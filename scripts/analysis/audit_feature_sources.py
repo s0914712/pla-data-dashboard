@@ -45,6 +45,7 @@ NEWS_JSON = "data/news_classified.json"
 NAVWARN_CSV = "data/navigation_warnings/military_exercises.csv"
 NAVAL_CSV = "data/naval_transits.csv"
 WEATHER_PIT_CSV = "data/features/weather_pit.csv"
+OPENSKY_CSV = "data/opensky_daily.csv"
 
 # 台海地理圍欄。修好座標解析後 80 筆有 6 筆通過（修正前 4 筆）。
 # 通過數仍低不是圍欄的問題 —— 爬蟲抓的是全中國海事局，遼寧 22 筆在
@@ -139,6 +140,36 @@ def load_weather_pit(index, horizon=1):
     pit = pit.drop(columns=[c for c in ("target_date", "horizon") if c in pit.columns])
     pit.columns = [f"wx_{c}" for c in pit.columns]
     return pit.reindex(index), (pit.index.min(), pit.index.max())
+
+
+def load_opensky_daily(index, path=OPENSKY_CSV):
+    """OpenSky ADS-B 空域監測與前沿機場每日彙總。"""
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        return pd.DataFrame(index=index), None
+    df = pd.read_csv(path, parse_dates=["date"])
+    df = df[df["date"].notna()].drop_duplicates(subset=["date"], keep="last")
+    if df.empty:
+        return pd.DataFrame(index=index), None
+    df = df.set_index("date").sort_index()
+    cols = [
+        "us_mil_unique",
+        "allied_mil_unique",
+        "bashi_mil_unique",
+        "strait_ac_mean",
+        "m503_ac_mean",
+        "bashi_ac_mean",
+        "zsfz_dep",
+        "zsam_dep",
+        "rcbs_dep",
+        "rcqc_dep",
+    ]
+    present = [c for c in cols if c in df.columns]
+    if not present:
+        return pd.DataFrame(index=index), None
+    out = pd.DataFrame(index=df.index)
+    for c in present:
+        out[f"os_{c}"] = pd.to_numeric(df[c], errors="coerce")
+    return out.reindex(index), (df.index.min(), df.index.max())
 
 
 def column_span(series):
@@ -291,12 +322,14 @@ def main():
     weather, weather_span = load_weather_pit(index)
     navwarn, navwarn_span = load_navwarn_daily(index)
     naval, naval_span = load_naval_daily(index)
+    opensky, opensky_span = load_opensky_daily(index)
 
     for frame, span, label in [
         (news, news_span, "新聞 (xinhua / weibo / cna)"),
         (navwarn, navwarn_span, "MSA 航行警告"),
         (naval, naval_span, "海軍過境"),
         (weather, weather_span, "天氣預報 (point-in-time, h=1)"),
+        (opensky, opensky_span, "OpenSky ADS-B 空域監測"),
     ]:
         if span is not None and not frame.empty:
             univariate_report(frame, target, label)
@@ -315,6 +348,11 @@ def main():
     if navwarn_span_eff:
         incremental_value(sorties, navwarn, ["navwarn_pub"],
                           navwarn_span_eff, "航行警告")
+    if opensky_span and not opensky.empty:
+        best_os = [c for c in ("os_us_mil_unique", "os_strait_ac_mean") if c in opensky.columns]
+        if best_os:
+            incremental_value(sorties, opensky, best_os[:1],
+                              opensky_span, "OpenSky ADS-B")
 
     print("\n" + "=" * 74)
     print("提醒: 單一特徵 AUC 是樣本內數字，會高估。以增量檢驗的結論為準。")

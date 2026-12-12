@@ -41,3 +41,7 @@ supabase/.temp/
 *service-account*.json
 *service_account*.json
 gcp-*.json
+
+# OpenSky API credentials — 憑證絕不進 Git
+credentials.json
+*opensky*secret*

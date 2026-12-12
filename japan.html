@@ -308,6 +308,111 @@
             animation: pulse 2s infinite;
         }
 
+        /* Interactive Event Explorer Map */
+        #eventExplorerMap {
+            height: 560px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .opensky-kpi-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .opensky-kpi-pill {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .opensky-kpi-pill strong {
+            color: #4b134f;
+            font-size: 0.95rem;
+        }
+
+        .event-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-filter-btn {
+            border: 1px solid #ced4da;
+            background: #fff;
+            color: #495057;
+            border-radius: 20px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .event-filter-btn:hover {
+            border-color: #c94b4b;
+            color: #c94b4b;
+        }
+
+        .event-filter-btn.active {
+            background: linear-gradient(135deg, #c94b4b 0%, #4b134f 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .event-detail-panel {
+            background: #f8f9fa;
+            border-left: 4px solid #4b134f;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .event-detail-panel h6 {
+            color: #4b134f;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .event-timeline-list {
+            max-height: 310px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .event-timeline-item {
+            padding: 0.65rem 0.85rem;
+            border-bottom: 1px solid #f1f3f5;
+            cursor: pointer;
+            transition: background 0.15s;
+            font-size: 0.83rem;
+        }
+
+        .event-timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-timeline-item:hover {
+            background: #f8f9fa;
+        }
+
+        .event-timeline-item.is-selected {
+            background: #fff3f3;
+            border-left: 3px solid #c94b4b;
+        }
+
         @keyframes pulse {
             0% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.1); opacity: 0.8; }
@@ -389,6 +494,10 @@
             /* Map height on mobile */
             #map {
                 height: 420px !important;
+            }
+
+            #eventExplorerMap {
+                height: 380px !important;
             }
 
             .map-priority {
@@ -614,6 +723,51 @@
         </div>
     </div>
 
+    <!-- Interactive Event & Airspace Map -->
+    <div class="card-custom" id="eventExplorerSection">
+        <div class="section-header-inline mb-2">
+            <div>
+                <h5 class="mb-1">台海與周邊空域事件互動地圖 (Interactive Event &amp; Airspace Map)</h5>
+                <p class="text-muted mb-0" style="font-size: 0.88rem;">
+                    整合 OpenSky ADS-B 自動排程監測與日本防衛省艦機動態；點擊地圖圖層、機場或右側事件清單即可查看詳細說明。
+                </p>
+            </div>
+            <span class="badge badge-info" style="font-size: 0.78rem; padding: 0.4rem 0.7rem;">
+                OpenSky 每日自動排程更新
+            </span>
+        </div>
+
+        <div class="opensky-kpi-bar" id="openskyKpiBar">
+            <div class="opensky-kpi-pill">最新快照 (TPE): <strong id="osSnapshotTime">-</strong></div>
+            <div class="opensky-kpi-pill">總航機數: <strong id="osTotalAc">-</strong></div>
+            <div class="opensky-kpi-pill">台海空域: <strong id="osStraitAc">-</strong></div>
+            <div class="opensky-kpi-pill">M503 走廊: <strong id="osM503Ac">-</strong></div>
+            <div class="opensky-kpi-pill">美／盟軍機與 ISR: <strong id="osMilCount">-</strong></div>
+        </div>
+
+        <div class="event-filter-bar" id="eventFilterBar">
+            <button type="button" class="event-filter-btn active" data-filter="all">全部事件</button>
+            <button type="button" class="event-filter-btn" data-filter="opensky">OpenSky 空域／軍機</button>
+            <button type="button" class="event-filter-btn" data-filter="jmod">防衛省艦機事件</button>
+            <button type="button" class="event-filter-btn" data-filter="airports">前沿機場起降</button>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mb-3 mb-lg-0">
+                <div id="eventExplorerMap"></div>
+            </div>
+            <div class="col-lg-4">
+                <div class="event-detail-panel" id="eventDetailPanel">
+                    <h6>事件說明面板</h6>
+                    <p class="text-muted mb-0">正在載入空域與防衛省事件資料...</p>
+                </div>
+                <div class="event-timeline-list" id="eventTimelineList">
+                    <div class="p-3 text-center text-muted">載入事件清單中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Charts Row -->
     <div class="row">
         <div class="col-lg-6">
@@ -734,9 +888,16 @@ let latestEventMarkers = [];
 
 window.addEventListener('load', async function() {
     initMap();
-    await Promise.all([loadTransitData()]);
+    initEventExplorerMap();
+    await Promise.all([
+        loadTransitData(),
+        loadOpenSkyDaily(),
+        loadOpenSkySnapshots(),
+        loadOpenSkySightings()
+    ]);
     updateStatistics();
     renderLatestEvents();
+    renderEventExplorer();
     renderCharts();
     renderTable();
 });
@@ -1332,6 +1493,466 @@ function renderTable() {
         `;
         tbody.appendChild(tr);
     });
+}
+
+// =====================================================================
+// Interactive Event & OpenSky Airspace Explorer Map
+// =====================================================================
+let eventExplorerMap = null;
+let openskyZoneLayer = null;
+let openskyAirportLayer = null;
+let openskyMilLayer = null;
+let jmodRecentLayer = null;
+
+let openskyDailyData = [];
+let openskySnapshotsData = [];
+let openskySightingsData = [];
+let explorerEvents = [];
+let activeExplorerFilter = 'all';
+let selectedExplorerEventId = null;
+
+const OPENSKY_ZONES = [
+    {
+        id: 'zone-strait',
+        name: '台灣海峽空域 (Taiwan Strait)',
+        bounds: [[22.5, 118.0], [26.0, 120.8]],
+        color: '#2980b9',
+        snapField: 'strait_ac',
+        dailyField: 'strait_ac_mean',
+        milField: 'strait_mil_unique',
+        desc: '涵蓋台海中線兩側主要民航與軍機活動空域，用於觀察日常民航密度與異常淨空／改道訊號。'
+    },
+    {
+        id: 'zone-m503',
+        name: 'M503 / 中線西側走廊',
+        bounds: [[23.0, 118.5], [26.0, 120.2]],
+        color: '#e67e22',
+        snapField: 'm503_ac',
+        dailyField: 'm503_ac_mean',
+        milField: null,
+        desc: '貼近海峽中線西側之 M503 航路與銜接航線走廊，反映東南沿海民航流量變化。'
+    },
+    {
+        id: 'zone-bashi',
+        name: '巴士海峽 / 西南 ADIZ',
+        bounds: [[19.5, 117.0], [22.5, 122.0]],
+        color: '#8e44ad',
+        snapField: 'bashi_ac',
+        dailyField: 'bashi_ac_mean',
+        milField: 'bashi_mil_unique',
+        desc: '美軍／盟軍 ISR 偵察機（如 FORTE、HOMER）與共軍遠海長訓高頻進出巴士海峽之關鍵空域。'
+    },
+    {
+        id: 'zone-okinawa',
+        name: '沖繩 / 宮古空域',
+        bounds: [[24.0, 123.5], [27.5, 128.5]],
+        color: '#16a085',
+        snapField: 'okinawa_ac',
+        dailyField: 'okinawa_ac_mean',
+        milField: null,
+        desc: '涵蓋那霸、嘉手納與宮古海峽周邊空域，對應日本防衛省統合幕僚監部通報之第一島鏈進出動態。'
+    }
+];
+
+const FRONTLINE_AIRPORTS = [
+    { code: 'ZSFZ', name: '福州長樂機場 (ZSFZ)', col: 'zsfz_dep', lat: 25.935, lng: 119.663, desc: '福建北部沿海主要機場，鄰近馬祖與台海北段空域。' },
+    { code: 'ZSAM', name: '廈門高崎機場 (ZSAM)', col: 'zsam_dep', lat: 24.544, lng: 118.128, desc: '閩南沿海核心樞紐，與金門空域高度重疊。' },
+    { code: 'RCBS', name: '金門尚義機場 (RCBS)', col: 'rcbs_dep', lat: 24.428, lng: 118.359, desc: '台海最前線離島機場，直接面向廈門灣與九龍江口。' },
+    { code: 'RCQC', name: '澎湖馬公機場 (RCQC)', col: 'rcqc_dep', lat: 23.569, lng: 119.628, desc: '位於台灣海峽中段，具海峽中線空域監測指標意義。' }
+];
+
+function escapeHtml(val) {
+    return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+async function fetchCsvSafe(url) {
+    try {
+        const resp = await fetch(url);
+        if (!resp.ok) return [];
+        const text = (await resp.text()).replace(/^\uFEFF/, '');
+        if (!text.trim()) return [];
+        const parsed = Papa.parse(text, { header: true, skipEmptyLines: true });
+        return parsed.data || [];
+    } catch (err) {
+        console.warn('Optional CSV load skipped:', url, err);
+        return [];
+    }
+}
+
+async function loadOpenSkyDaily() {
+    openskyDailyData = await fetchCsvSafe('data/opensky_daily.csv');
+}
+
+async function loadOpenSkySnapshots() {
+    openskySnapshotsData = await fetchCsvSafe('data/opensky_snapshots.csv');
+}
+
+async function loadOpenSkySightings() {
+    openskySightingsData = await fetchCsvSafe('data/opensky_mil_sightings.csv');
+}
+
+function initEventExplorerMap() {
+    const el = document.getElementById('eventExplorerMap');
+    if (!el) return;
+
+    eventExplorerMap = L.map('eventExplorerMap').setView([23.8, 121.6], isMobile ? 5 : 6);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+    }).addTo(eventExplorerMap);
+
+    openskyZoneLayer = L.layerGroup().addTo(eventExplorerMap);
+    openskyAirportLayer = L.layerGroup().addTo(eventExplorerMap);
+    openskyMilLayer = L.layerGroup().addTo(eventExplorerMap);
+    jmodRecentLayer = L.layerGroup().addTo(eventExplorerMap);
+
+    L.control.layers(
+        null,
+        {
+            'OpenSky 監測空域': openskyZoneLayer,
+            'OpenSky 前沿機場': openskyAirportLayer,
+            'OpenSky 軍機／ISR': openskyMilLayer,
+            '日本防衛省近期事件': jmodRecentLayer
+        },
+        { position: 'topright', collapsed: isMobile }
+    ).addTo(eventExplorerMap);
+
+    const filterBar = document.getElementById('eventFilterBar');
+    if (filterBar) {
+        filterBar.querySelectorAll('.event-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeExplorerFilter = btn.dataset.filter || 'all';
+                filterBar.querySelectorAll('.event-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+                applyExplorerFilter();
+            });
+        });
+    }
+}
+
+function formatUtcToTpe(isoStr) {
+    if (!isoStr) return '-';
+    const d = new Date(isoStr);
+    if (isNaN(d)) return isoStr;
+    return d.toLocaleString('zh-TW', {
+        timeZone: 'Asia/Taipei',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+    });
+}
+
+function updateOpenSkyKpis(latestSnap, latestDaily) {
+    const setTxt = (id, val) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = val;
+    };
+    if (latestSnap) {
+        setTxt('osSnapshotTime', formatUtcToTpe(latestSnap.snapshot_utc));
+        setTxt('osTotalAc', latestSnap.total_ac || '-');
+        setTxt('osStraitAc', latestSnap.strait_ac || '-');
+        setTxt('osM503Ac', latestSnap.m503_ac || '-');
+    }
+    if (latestDaily) {
+        setTxt('osMilCount', latestDaily.allied_mil_unique ?? latestDaily.us_mil_unique ?? '0');
+    } else if (latestSnap) {
+        setTxt('osMilCount', latestSnap.allied_mil_count ?? '0');
+    }
+}
+
+function showExplorerDetail(ev) {
+    selectedExplorerEventId = ev.id;
+    document.querySelectorAll('#eventTimelineList .event-timeline-item').forEach(item => {
+        item.classList.toggle('is-selected', item.dataset.eventId === ev.id);
+    });
+
+    const panel = document.getElementById('eventDetailPanel');
+    if (!panel) return;
+    panel.innerHTML = `
+        <div class="d-flex justify-content-between align-items-start mb-1">
+            <h6 class="mb-0">${escapeHtml(ev.title)}</h6>
+            <span class="badge" style="background:${escapeHtml(ev.badgeColor)};color:#fff;">${escapeHtml(ev.badge)}</span>
+        </div>
+        <div class="text-muted mb-2" style="font-size:0.78rem;">
+            <strong>時間:</strong> ${escapeHtml(ev.time)} &nbsp;|&nbsp; <strong>位置:</strong> ${escapeHtml(ev.locationLabel)}
+        </div>
+        ${ev.metaHtml || ''}
+        <div style="background:#fff;border:1px solid #e9ecef;border-radius:6px;padding:0.65rem;font-size:0.84rem;">
+            ${ev.explanationHtml}
+        </div>
+    `;
+}
+
+function focusExplorerEvent(ev) {
+    showExplorerDetail(ev);
+    if (!eventExplorerMap || !ev.layer) return;
+    if (ev.bounds) {
+        eventExplorerMap.fitBounds(ev.bounds, { padding: [30, 30], maxZoom: 7 });
+    } else if (ev.latLng) {
+        eventExplorerMap.flyTo(ev.latLng, Math.max(eventExplorerMap.getZoom(), 7), { animate: true, duration: 0.45 });
+    }
+    if (typeof ev.layer.openPopup === 'function') {
+        ev.layer.openPopup();
+    }
+}
+
+function renderExplorerTimeline() {
+    const listEl = document.getElementById('eventTimelineList');
+    if (!listEl) return;
+
+    const filtered = explorerEvents.filter(ev =>
+        activeExplorerFilter === 'all' || ev.category === activeExplorerFilter
+    );
+
+    if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="p-3 text-center text-muted">此分類目前無事件紀錄</div>';
+        return;
+    }
+
+    listEl.innerHTML = '';
+    filtered.forEach(ev => {
+        const div = document.createElement('div');
+        div.className = 'event-timeline-item' + (ev.id === selectedExplorerEventId ? ' is-selected' : '');
+        div.dataset.eventId = ev.id;
+        div.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+                <strong>${escapeHtml(ev.shortTitle)}</strong>
+                <span class="badge" style="background:${escapeHtml(ev.badgeColor)};color:#fff;font-size:0.68rem;">${escapeHtml(ev.badge)}</span>
+            </div>
+            <div class="text-muted" style="font-size:0.75rem;">${escapeHtml(ev.time)} · ${escapeHtml(ev.subtitle)}</div>
+        `;
+        div.addEventListener('click', () => focusExplorerEvent(ev));
+        listEl.appendChild(div);
+    });
+}
+
+function applyExplorerFilter() {
+    if (!eventExplorerMap) return;
+    const toggleLayer = (layer, show) => {
+        if (!layer) return;
+        if (show && !eventExplorerMap.hasLayer(layer)) eventExplorerMap.addLayer(layer);
+        if (!show && eventExplorerMap.hasLayer(layer)) eventExplorerMap.removeLayer(layer);
+    };
+    toggleLayer(openskyZoneLayer, activeExplorerFilter === 'all' || activeExplorerFilter === 'opensky');
+    toggleLayer(openskyMilLayer, activeExplorerFilter === 'all' || activeExplorerFilter === 'opensky');
+    toggleLayer(openskyAirportLayer, activeExplorerFilter === 'all' || activeExplorerFilter === 'airports');
+    toggleLayer(jmodRecentLayer, activeExplorerFilter === 'all' || activeExplorerFilter === 'jmod');
+    renderExplorerTimeline();
+}
+
+function renderEventExplorer() {
+    if (!eventExplorerMap) return;
+    openskyZoneLayer.clearLayers();
+    openskyAirportLayer.clearLayers();
+    openskyMilLayer.clearLayers();
+    jmodRecentLayer.clearLayers();
+    explorerEvents = [];
+
+    const latestSnap = openskySnapshotsData.length > 0 ? openskySnapshotsData[openskySnapshotsData.length - 1] : null;
+    const dailyWithSnaps = openskyDailyData.filter(r => parseInt(r.snapshots || '0', 10) > 0);
+    const latestDaily = dailyWithSnaps.length > 0 ? dailyWithSnaps[dailyWithSnaps.length - 1] : null;
+    const dailyWithAirports = openskyDailyData.filter(r => r.zsfz_dep !== '' && r.zsfz_dep != null);
+    const latestAirportRow = dailyWithAirports.length > 0 ? dailyWithAirports[dailyWithAirports.length - 1] : null;
+
+    updateOpenSkyKpis(latestSnap, latestDaily);
+
+    // 1. OpenSky tactical zones
+    OPENSKY_ZONES.forEach(z => {
+        const snapVal = latestSnap ? (latestSnap[z.snapField] ?? '-') : '-';
+        const meanVal = latestDaily ? (latestDaily[z.dailyField] ?? '-') : '-';
+        const milVal = (latestDaily && z.milField) ? (latestDaily[z.milField] ?? '0') : '0';
+
+        const rect = L.rectangle(z.bounds, {
+            color: z.color,
+            weight: 2,
+            fillColor: z.color,
+            fillOpacity: 0.12,
+            dashArray: '6, 4'
+        }).addTo(openskyZoneLayer);
+
+        rect.bindPopup(`
+            <div class="event-popup">
+                <h6>${escapeHtml(z.name)}</h6>
+                <div><strong>最新快照架次:</strong> ${escapeHtml(snapVal)} 架</div>
+                <div><strong>今日平均架次:</strong> ${escapeHtml(meanVal)} 架</div>
+                ${z.milField ? `<div><strong>軍機／ISR (不重複):</strong> ${escapeHtml(milVal)} 架</div>` : ''}
+                <div class="mt-2 text-muted" style="font-size:0.8rem;">${escapeHtml(z.desc)}</div>
+            </div>
+        `);
+
+        const ev = {
+            id: z.id,
+            category: 'opensky',
+            title: z.name,
+            shortTitle: z.name.split(' ')[0],
+            subtitle: `最新快照 ${snapVal} 架 · 日均 ${meanVal} 架`,
+            time: latestSnap ? formatUtcToTpe(latestSnap.snapshot_utc) : '等待排程',
+            locationLabel: `${z.bounds[0][0]}~${z.bounds[1][0]}°N, ${z.bounds[0][1]}~${z.bounds[1][1]}°E`,
+            badge: 'OpenSky 空域',
+            badgeColor: z.color,
+            bounds: z.bounds,
+            layer: rect,
+            metaHtml: `<div class="mb-2" style="font-size:0.8rem;"><strong>最新快照:</strong> ${escapeHtml(snapVal)} 架 &nbsp;|&nbsp; <strong>日均:</strong> ${escapeHtml(meanVal)} 架</div>`,
+            explanationHtml: escapeHtml(z.desc)
+        };
+        rect.on('click', () => showExplorerDetail(ev));
+        explorerEvents.push(ev);
+    });
+
+    // 2. OpenSky military / ISR sightings (latest 50)
+    openskySightingsData.slice(-50).reverse().forEach((s, idx) => {
+        const lat = parseFloat(s.lat);
+        const lon = parseFloat(s.lon);
+        if (isNaN(lat) || isNaN(lon)) return;
+        const isUs = s.mil_group === 'US_MIL' || s.mil_group === 'US_MIL_CS';
+        const color = isUs ? '#e74c3c' : '#2c3e50';
+        const label = s.callsign || s.icao24 || 'MIL';
+
+        const marker = L.circleMarker([lat, lon], {
+            radius: 7,
+            color: '#fff',
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 0.95
+        }).addTo(openskyMilLayer);
+
+        marker.bindPopup(`
+            <div class="event-popup">
+                <h6>${escapeHtml(label)} (${escapeHtml(s.mil_group)})</h6>
+                <div><strong>ICAO24:</strong> ${escapeHtml(s.icao24)} | <strong>來源國:</strong> ${escapeHtml(s.origin_country || '-')}</div>
+                <div><strong>空域:</strong> ${escapeHtml(s.zone)} | <strong>高度:</strong> ${escapeHtml(s.baro_alt_m || '-')} m</div>
+                <div><strong>時間 (TPE):</strong> ${escapeHtml(formatUtcToTpe(s.snapshot_utc))}</div>
+            </div>
+        `);
+
+        const ev = {
+            id: `mil-${idx}-${s.icao24}`,
+            category: 'opensky',
+            title: `軍機／ISR 偵測: ${label}`,
+            shortTitle: `${label} (${s.mil_group})`,
+            subtitle: `${s.origin_country || '-'} · ${s.zone || 'wide'}`,
+            time: formatUtcToTpe(s.snapshot_utc),
+            locationLabel: `${lat.toFixed(3)}°N, ${lon.toFixed(3)}°E`,
+            badge: '軍機 / ISR',
+            badgeColor: color,
+            latLng: [lat, lon],
+            layer: marker,
+            metaHtml: `<div class="mb-2" style="font-size:0.8rem;"><strong>ICAO24:</strong> ${escapeHtml(s.icao24)} &nbsp;|&nbsp; <strong>高度:</strong> ${escapeHtml(s.baro_alt_m || '-')} m</div>`,
+            explanationHtml: `於 OpenSky ADS-B 快照中偵測到 ${escapeHtml(s.origin_country || '未知來源')} 軍用／ISR 航空器（呼號 ${escapeHtml(label)}），活動空域為 ${escapeHtml(s.zone || '監測區')}。`
+        };
+        marker.on('click', () => showExplorerDetail(ev));
+        explorerEvents.unshift(ev);
+    });
+
+    // 3. Frontline airports
+    FRONTLINE_AIRPORTS.forEach(ap => {
+        const depCount = latestAirportRow ? (latestAirportRow[ap.col] ?? '-') : '-';
+        const apDate = latestAirportRow ? latestAirportRow.date : '-';
+        const icon = L.divIcon({
+            className: 'custom-airport-marker',
+            html: `<div style="background:#34495e;color:#fff;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;border:1.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.3);">${ap.code}</div>`,
+            iconSize: [44, 20],
+            iconAnchor: [22, 10]
+        });
+        const marker = L.marker([ap.lat, ap.lng], { icon }).addTo(openskyAirportLayer);
+        marker.bindPopup(`
+            <div class="event-popup">
+                <h6>${escapeHtml(ap.name)}</h6>
+                <div><strong>UTC 日期 (${escapeHtml(apDate)}) 起飛架次:</strong> ${escapeHtml(depCount)} 架</div>
+                <div class="mt-2 text-muted" style="font-size:0.8rem;">${escapeHtml(ap.desc)}</div>
+            </div>
+        `);
+
+        const ev = {
+            id: `ap-${ap.code}`,
+            category: 'airports',
+            title: ap.name,
+            shortTitle: `${ap.code} 起降: ${depCount} 架`,
+            subtitle: `UTC ${apDate}`,
+            time: apDate,
+            locationLabel: `${ap.lat.toFixed(3)}°N, ${ap.lng.toFixed(3)}°E`,
+            badge: '前沿機場',
+            badgeColor: '#34495e',
+            latLng: [ap.lat, ap.lng],
+            layer: marker,
+            metaHtml: `<div class="mb-2" style="font-size:0.8rem;"><strong>前一日 UTC 起飛:</strong> ${escapeHtml(depCount)} 架</div>`,
+            explanationHtml: escapeHtml(ap.desc)
+        };
+        marker.on('click', () => showExplorerDetail(ev));
+        explorerEvents.push(ev);
+    });
+
+    // 4. Latest 20 Japan MOD events with remarks
+    const recentJmod = transitData
+        .filter(r => getEventRemark(r) !== '')
+        .sort((a, b) => new Date((b.date || '').replace(/\//g, '-')) - new Date((a.date || '').replace(/\//g, '-')))
+        .slice(0, 20);
+
+    recentJmod.forEach((row, idx) => {
+        const straitKey = getStraitForEvent(row);
+        const straitInfo = straitKey ? straitCoords[straitKey] : null;
+        const loc = resolveEventLocation(row, straitInfo);
+        if (!loc) return;
+
+        // Slight spiral offset so overlapping points remain clickable
+        const angle = (idx % 8) * (Math.PI / 4);
+        const radius = idx === 0 ? 0 : 0.08 + Math.floor(idx / 8) * 0.06;
+        const lat = loc.lat + Math.sin(angle) * radius;
+        const lng = loc.lng + Math.cos(angle) * radius;
+
+        const isJoint = hasValue(row['聯合演訓']);
+        const isShip = hasValue(row['艦通過']) || straitKey !== null;
+        const color = isJoint ? '#c0392b' : (isShip ? '#d35400' : '#2980b9');
+        const badgeText = isJoint ? '聯合演訓' : (isShip ? '艦艇穿越' : '軍機活動');
+        const remark = getEventRemark(row);
+        const country = row['國家'] || '未標註';
+        const vessel = row['艦型'] && row['艦型'] !== '未提及' ? row['艦型'] : '未提及';
+
+        const marker = L.circleMarker([lat, lng], {
+            radius: 7,
+            color: '#fff',
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 0.9
+        }).addTo(jmodRecentLayer);
+
+        marker.bindPopup(`
+            <div class="event-popup">
+                <h6>防衛省動態 (${escapeHtml(row.date || '-')})</h6>
+                <div><strong>類別:</strong> ${escapeHtml(badgeText)} | <strong>國家:</strong> ${escapeHtml(country)}</div>
+                <div><strong>艦型:</strong> ${escapeHtml(vessel)}</div>
+                <div class="mt-2" style="background:#f8f9fa;padding:6px;border-radius:4px;font-size:0.82rem;">${escapeHtml(remark)}</div>
+            </div>
+        `);
+
+        const ev = {
+            id: `jmod-${idx}-${row.date || idx}`,
+            category: 'jmod',
+            title: `日本防衛省通報 (${row.date || '-'})`,
+            shortTitle: `${row.date || '-'} · ${badgeText}`,
+            subtitle: `${country} · ${vessel}`,
+            time: row.date || '-',
+            locationLabel: straitInfo ? straitInfo.name : `${lat.toFixed(2)}°N, ${lng.toFixed(2)}°E`,
+            badge: badgeText,
+            badgeColor: color,
+            latLng: [lat, lng],
+            layer: marker,
+            metaHtml: `<div class="mb-2" style="font-size:0.8rem;"><strong>國家:</strong> ${escapeHtml(country)} &nbsp;|&nbsp; <strong>艦型:</strong> ${escapeHtml(vessel)}</div>`,
+            explanationHtml: escapeHtml(remark)
+        };
+        marker.on('click', () => showExplorerDetail(ev));
+        explorerEvents.push(ev);
+    });
+
+    renderExplorerTimeline();
+    if (explorerEvents.length > 0) {
+        showExplorerDetail(explorerEvents[0]);
+    }
 }
 
 </script>

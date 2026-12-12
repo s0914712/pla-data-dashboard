@@ -1,0 +1,68 @@
+name: OpenSky ADS-B Monitor
+
+permissions:
+  contents: write
+
+on:
+  # 每 2 小時執行一次（每日 12 次快照 ≈ 36 credits，加上每日一次機場起降 ≈ 120 credits，合計約 156 credits/日）
+  schedule:
+    - cron: '15 */2 * * *'
+
+  workflow_dispatch:
+    inputs:
+      include_airports:
+        description: 'Also fetch yesterday frontline airport departures (ZSFZ, ZSAM, RCBS, RCQC)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  fetch-opensky:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas
+
+      - name: Run OpenSky ADS-B collector
+        env:
+          OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+          OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
+        run: |
+          if [ "${{ github.event.inputs.include_airports }}" = "true" ]; then
+            python scripts/fetch_opensky.py --include-airports
+          else
+            python scripts/fetch_opensky.py --auto-airports
+          fi
+
+      - name: Commit and push OpenSky CSV results
+        run: |
+          set -e
+
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          if ls data/opensky_*.csv >/dev/null 2>&1; then
+            git add data/opensky_*.csv
+            if ! git diff --staged --quiet; then
+              git commit -m "🛰️ Update OpenSky ADS-B data - $(date +'%Y-%m-%d %H:%M') UTC"
+              for i in 1 2 3 4; do
+                git push && break
+                echo "Push failed (attempt $i/4), pulling latest changes..."
+                git pull --rebase --autostash -X theirs origin main
+                sleep $((2 ** i))
+              done
+            fi
+          else
+            echo "⚠️ No OpenSky CSV files found in data/, skipping commit"
+          fi
