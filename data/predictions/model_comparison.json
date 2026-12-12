@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 17:44:14",
+  "generated_at": "2026-12-12 21:57:31",
   "n": 131,
   "min_n": 10,
   "legacy_ok": true,
@@ -9,7 +9,7 @@
   "note": "此處只比點預測與區間；機率的對照見機率檢討區塊",
   "models": {
     "new": {
-      "label": "SurgeForecaster 3.0.0",
+      "label": "SurgeForecaster 3.4.0",
       "MAE": 5.6053,
       "bias": -0.5489,
       "pin90": 3.0222,

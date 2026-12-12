@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11 17:44:16",
+  "generated_at": "2026-12-12 21:57:34",
   "threshold": 20,
   "base_rate": 0.1295,
   "alert_cutoff": 0.3,
@@ -31,7 +31,7 @@
   },
   "models": {
     "new": {
-      "label": "SurgeForecaster 3.0.0",
+      "label": "SurgeForecaster 3.4.0",
       "n": 125,
       "n_positive": 16,
       "enough": true,

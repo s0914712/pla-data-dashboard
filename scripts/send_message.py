@@ -173,7 +173,9 @@ def summarize_forecast(fc):
     """組未來 3 日預測文字。"""
     if fc.empty:
         return "📊 未來 3 日預測：暫無資料"
-    lines = ["📊 未來 3 日 PLA 架次預測："]
+    ver = model_version_in_use(fc)
+    header = f"📊 未來 3 日 PLA 架次預測（{ver}）：" if ver else "📊 未來 3 日 PLA 架次預測："
+    lines = [header]
     for i, (_, r) in enumerate(fc.iterrows()):
         emoji = RISK_EMOJI.get(str(r.get("risk_level", "")).upper(), "⚪")
         date_str = r["date"].strftime("%m/%d")
@@ -204,6 +206,16 @@ def _review():
     if not PROB_REVIEW_JSON.exists():
         return None
     return _safe_read_json(PROB_REVIEW_JSON)
+
+
+def model_version_in_use(fc):
+    """取得預測檔裡實際使用的模型版本（例如 3.4.0-surge）。"""
+    if not fc.empty and "model_version" in fc.columns:
+        vals = fc["model_version"].dropna().astype(str).str.strip()
+        vals = vals[vals != ""]
+        if not vals.empty:
+            return vals.iloc[0]
+    return ""
 
 
 def surge_threshold_in_use(fc):
@@ -1024,7 +1036,8 @@ def generate_chart(days_history=30, days_forecast=FORECAST_DAYS, error_days=3):
             risk = _s(d1.get("risk_level")).upper()
             box_color = {"HIGH": "#B91C1C", "MEDIUM-HIGH": "#EA580C",
                          "MEDIUM": "#CA8A04"}.get(risk, "#15803D")
-            label = f'D+1 {L["prob"]} (≥{HIGH_SORTIE_THRESHOLD}) {prob:.0f}%'
+            thr = surge_threshold_in_use(pred)
+            label = f'D+1 {L["prob"]} (≥{thr}) {prob:.0f}%'
             base = high_sortie_base_rate()
             if base is not None:
                 label += f'\n{L["base"]} ~{base:.0f}%'
@@ -1044,7 +1057,9 @@ def generate_chart(days_history=30, days_forecast=FORECAST_DAYS, error_days=3):
         ax.tick_params(axis="x", rotation=45, labelsize=8)
         ax.tick_params(axis="y", labelsize=8)
         ax.set_ylabel(L["sorties"], fontsize=9)
-        ax.set_title(L["title"], fontsize=11, fontweight="bold", pad=18)
+        ver = model_version_in_use(pred)
+        ver_suffix = f"（{ver}）" if (ver and cjk) else (f" ({ver})" if ver else "")
+        ax.set_title(L["title"] + ver_suffix, fontsize=11, fontweight="bold", pad=18)
         ax.legend(fontsize=7.5, loc="upper left", framealpha=0.9)
         ax.grid(axis="y", alpha=0.3, linewidth=0.5)
         ax.spines["top"].set_visible(False)
