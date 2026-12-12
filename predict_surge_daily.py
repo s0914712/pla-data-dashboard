@@ -44,17 +44,19 @@ from pla_surge_model import (
     SIGNAL_HORIZON,
     SURGE_THRESHOLD,
     SurgeForecaster,
+    build_exog_frame,
     risk_level,
     to_daily_series,
 )
 
-MODEL_VERSION = "3.0.0-surge"
+MODEL_VERSION = "3.3.0-surge"
 PREDICTION_DAYS = 7
 
 SORTIES_LOCAL = "data/JapanandBattleship.csv"
 SORTIES_URL = ("https://raw.githubusercontent.com/s0914712/pla-data-dashboard/"
                "main/data/JapanandBattleship.csv")
 HOLIDAYS_LOCAL = "data/cn_holidays.csv"
+WEATHER_LOCAL = "data/strait_weather_daily.csv"
 OUTPUT_PATH = "data/predictions/latest_prediction.csv"
 
 # 輸出欄位順序必須與舊版一致 —— prediction.html、scripts/send_message.py
@@ -105,13 +107,28 @@ def load_holidays():
         return set()
 
 
-def build_rows(series, holidays):
+def load_weather(path=WEATHER_LOCAL):
+    """讀取台灣海峽每日天氣預報/歷史資料；讀不到就回 None。"""
+    if not os.path.exists(path):
+        print(f"⚠️  找不到 {path}，將略過天氣特徵")
+        return None
+    try:
+        w = pd.read_csv(path, encoding="utf-8-sig")
+        if "date" in w.columns and not w.empty:
+            print(f"[1b] 讀取台海天氣資料: {path} ({len(w)} 列, {w['date'].min()} .. {w['date'].max()})")
+        return w
+    except Exception as e:
+        print(f"⚠️  讀取天氣表失敗: {e}")
+        return None
+
+
+def build_rows(series, holidays, exog=None):
     """訓練 + 產生未來 PREDICTION_DAYS 天的預測列。"""
     print(f"[2] 訓練 SurgeForecaster (門檻 >={SURGE_THRESHOLD}, "
-          f"horizons 1..{PREDICTION_DAYS})")
+          f"horizons 1..{PREDICTION_DAYS}, exog={'on' if exog is not None else 'off'})")
     fc = SurgeForecaster(horizons=range(1, PREDICTION_DAYS + 1),
-                         threshold=SURGE_THRESHOLD).fit(series)
-    results = fc.predict(series)
+                         threshold=SURGE_THRESHOLD).fit(series, exog=exog)
+    results = fc.predict(series, exog=exog)
 
     ema7 = series.ewm(span=7, min_periods=2).mean().iloc[-1]
     ema14 = series.ewm(span=14, min_periods=2).mean().iloc[-1]
@@ -232,12 +249,15 @@ def main():
     ap.add_argument("--output", default=OUTPUT_PATH)
     args = ap.parse_args()
 
-    series = to_daily_series(load_sorties())
+    raw_df = load_sorties()
+    series = to_daily_series(raw_df)
     print(f"    日曆序列 {series.index.min().date()} .. {series.index.max().date()}"
           f"  ({series.notna().sum()} 個觀測日 / {len(series)} 日曆日)")
 
     holidays = load_holidays()
-    predictions = build_rows(series, holidays)
+    weather_df = load_weather()
+    exog = build_exog_frame(sorties_df=raw_df, holidays=holidays, weather_df=weather_df)
+    predictions = build_rows(series, holidays, exog=exog)
     combined = merge_history(predictions, series, args.output)
     report(predictions, combined)
 

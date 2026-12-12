@@ -33,19 +33,15 @@ from sklearn.metrics import (  # noqa: E402
 )
 
 from pla_surge_model import (  # noqa: E402
-    CONFORMAL_WINDOW,
-    MIN_CALIBRATION_POSITIVES,
-    MIN_TRAIN_ROWS,
-    POINT_PARAMS,
-    SURGE_PARAMS,
+    HorizonModel,
     SURGE_THRESHOLD,
-    _logit,
-    build_features,
-    feature_columns,
+    build_exog_frame,
     to_daily_series,
 )
 
 SORTIES_CSV = "data/JapanandBattleship.csv"
+HOLIDAYS_CSV = "data/cn_holidays.csv"
+WEATHER_CSV = "data/strait_weather_daily.csv"
 PREDICTION_CSV = "data/predictions/latest_prediction.csv"
 # 天。線上是每天重訓，但回測裡每天重訓太慢，預設 28 天。
 # 實測 refit 越密 MAE 越好（60 天窗口 h=1: 28天=6.64 / 14天=6.48 / 7天=6.03），
@@ -53,74 +49,48 @@ PREDICTION_CSV = "data/predictions/latest_prediction.csv"
 REFIT_EVERY = 28
 
 
-def walk_forward(series, horizon, start, end, threshold=SURGE_THRESHOLD):
-    """嚴格時序回測：訓練集只含 target_date - horizon - 7 天以前的樣本。
+def _causal_exog(exog, origin):
+    """Ensure plan_vessel_sorties is strictly <= origin while keeping deterministic calendar/weather."""
+    if exog is None or exog.empty:
+        return None
+    if "plan_vessel_sorties" not in exog.columns:
+        return exog
+    out = exog.copy()
+    out.loc[out.index > origin, "plan_vessel_sorties"] = np.nan
+    return out
 
-    那 7 天是 embargo，避免 rolling 特徵跨過訓練/測試邊界洩漏。
-    """
-    frame = build_features(series, horizon, threshold)
-    frame = frame[frame["ma28"].notna()]
-    frame = frame[frame["_target"].notna()]
 
-    feats = feature_columns(frame)
-    X = frame[feats].values
-    y = frame["_target"].values
-    target_dates = pd.DatetimeIndex(frame["_target_date"])
-
+def walk_forward(series, horizon, start, end, threshold=SURGE_THRESHOLD, exog=None):
+    """嚴格時序回測：直接呼叫正式 HorizonModel，並依每個原點裁切因果資料。"""
+    eval_dates = series.loc[start:end].dropna().index
     points, surge_probs, actuals, dates = [], [], [], []
     lowers, uppers = [], []
-    cache = {}
-    embargo = pd.Timedelta(days=horizon + 7)
+    model, last_fit_origin = None, None
 
-    for i, t in enumerate(target_dates):
-        if not (start <= t <= end):
+    for target in eval_dates:
+        origin = target - pd.Timedelta(days=horizon)
+        prefix = series.loc[:origin]
+        if prefix.empty or prefix.dropna().empty:
             continue
-        train_idx = np.where(target_dates < t - embargo)[0]
-        if len(train_idx) < MIN_TRAIN_ROWS:
+        # Require at least MIN_TRAIN_ROWS valid observations
+        if prefix.notna().sum() < 400:
             continue
 
-        key = len(train_idx) // REFIT_EVERY
-        if key not in cache:
-            cache.clear()
-            Xtr, ytr = X[train_idx], y[train_idx]
-            ytr_surge = (ytr >= threshold).astype(int)
+        exog_origin = _causal_exog(exog, origin)
+        if model is None or (origin - last_fit_origin).days >= REFIT_EVERY:
+            try:
+                model = HorizonModel(horizon, threshold).fit(prefix, exog=exog_origin)
+                last_fit_origin = origin
+            except ValueError:
+                continue
 
-            # split-conformal 與 Platt 校準都要用「沒看過」的那一段，
-            # 作法必須與 HorizonModel.fit 一致，否則回測量到的不是上線的行為。
-            n_cal = min(CONFORMAL_WINDOW, len(train_idx) // 4)
-            cal_point = HistGradientBoostingRegressor(**POINT_PARAMS).fit(
-                Xtr[:-n_cal], ytr[:-n_cal])
-            residuals = ytr[-n_cal:] - cal_point.predict(Xtr[-n_cal:])
-
-            calibrator = None
-            head_surge = ytr_surge[:-n_cal]
-            held = ytr_surge[-n_cal:]
-            if 0 < head_surge.sum() < len(head_surge) and \
-                    MIN_CALIBRATION_POSITIVES <= held.sum() < len(held):
-                cal_clf = HistGradientBoostingClassifier(**SURGE_PARAMS).fit(
-                    Xtr[:-n_cal], head_surge)
-                calibrator = LogisticRegression().fit(
-                    _logit(cal_clf.predict_proba(Xtr[-n_cal:])[:, 1]), held)
-
-            cache[key] = (
-                HistGradientBoostingRegressor(**POINT_PARAMS).fit(Xtr, ytr),
-                HistGradientBoostingClassifier(**SURGE_PARAMS).fit(Xtr, ytr_surge),
-                np.quantile(residuals, [0.05, 0.95]),
-                calibrator,
-            )
-        point_m, surge_m, (lo_q, hi_q), calibrator = cache[key]
-
-        x = X[i:i + 1]
-        pt = max(0.0, point_m.predict(x)[0])
-        p = surge_m.predict_proba(x)[0, 1]
-        if calibrator is not None:
-            p = float(calibrator.predict_proba(_logit([p]))[0, 1])
-        points.append(pt)
-        lowers.append(max(0.0, pt + lo_q))
-        uppers.append(pt + hi_q)
-        surge_probs.append(p)
-        actuals.append(y[i])
-        dates.append(t)
+        pred = model.predict(prefix, exog=exog_origin)
+        points.append(pred["point"])
+        lowers.append(pred["lower"])
+        uppers.append(pred["upper"])
+        surge_probs.append(pred["surge_probability"])
+        actuals.append(float(series.loc[target]))
+        dates.append(target)
 
     return {
         "point": np.array(points),
@@ -156,6 +126,9 @@ def score(name, point, surge_p, actual, threshold=SURGE_THRESHOLD, budget=0.20,
     if lower is not None and upper is not None:
         row["cov90"] = float(((actual >= lower) & (actual <= upper)).mean())
         row["width"] = float(np.mean(upper - lower))
+        row["IS"] = float(np.mean(
+            (upper - lower) + 20.0 * (np.maximum(lower - actual, 0.0) + np.maximum(actual - upper, 0.0))
+        ))
     if 0 < labels.sum() < len(labels) and surge_p is not None:
         k = max(1, int(budget * len(labels)))
         cutoff = np.sort(surge_p)[::-1][k - 1]
@@ -205,7 +178,7 @@ def load_deployed(dates):
         return None
     lp = pd.read_csv(PREDICTION_CSV, encoding="utf-8-sig")
     lp["date"] = pd.to_datetime(lp["date"])
-    lp = lp[lp["actual_sorties"].notna()].set_index("date")
+    lp = lp[lp["actual_sorties"].notna() & lp["high_event_probability"].notna()].set_index("date")
     common = dates.intersection(lp.index)
     if len(common) < 10:
         return None
@@ -221,11 +194,11 @@ def load_deployed(dates):
 
 
 def fmt(rows):
-    cols = ["model", "n", "MAE", "pin90", "bias", "cov90", "PR_AUC", "ROC_AUC",
+    cols = ["model", "n", "MAE", "pin90", "bias", "cov90", "IS", "PR_AUC", "ROC_AUC",
             "Brier", "Brier_base", "recall"]
-    print(f"{'model':<22}{'n':>5}{'MAE':>7}{'pin90':>7}{'bias':>8}{'cov90':>7}"
+    print(f"{'model':<22}{'n':>5}{'MAE':>7}{'pin90':>7}{'bias':>8}{'cov90':>7}{'IS':>7}"
           f"{'PR-AUC':>8}{'ROC-AUC':>9}{'Brier':>8}{'Brier0':>8}{'recall':>8}")
-    print("-" * 97)
+    print("-" * 104)
     for r in rows:
         vals = []
         for c in cols[1:]:
@@ -256,23 +229,33 @@ def main():
     ap.add_argument("--threshold", type=int, default=SURGE_THRESHOLD)
     ap.add_argument("--refit", type=int, default=REFIT_EVERY,
                     help="每幾天重訓一次（越小越接近線上每日重訓，也越慢）")
+    ap.add_argument("--no-exog", action="store_true", help="停用外部特徵（共艦、假日、天氣）")
     args = ap.parse_args()
 
     REFIT_EVERY = args.refit
 
     raw = pd.read_csv(SORTIES_CSV, encoding="utf-8-sig")
     series = to_daily_series(raw)
+    exog = None
+    if not args.no_exog:
+        holidays = set()
+        if os.path.exists(HOLIDAYS_CSV):
+            h = pd.read_csv(HOLIDAYS_CSV, encoding="utf-8-sig")
+            holidays = set(pd.to_datetime(h.iloc[:, 0], errors="coerce").dropna().dt.date)
+        weather_df = pd.read_csv(WEATHER_CSV, encoding="utf-8-sig") if os.path.exists(WEATHER_CSV) else None
+        exog = build_exog_frame(sorties_df=raw, holidays=holidays, weather_df=weather_df)
+
     end = series.index.max()
     start = end - pd.Timedelta(days=args.days)
     horizons = [int(h) for h in args.horizons.split(",")]
 
     print(f"資料: {series.index.min().date()} -> {end.date()} "
-          f"({series.notna().sum()} 個觀測日)")
+          f"({series.notna().sum()} 個觀測日, exog={'on' if exog is not None else 'off'})")
     print(f"回測: {start.date()} -> {end.date()}  surge 門檻 >={args.threshold}\n")
 
     rows, first_dates, first_actual = [], None, None
     for h in horizons:
-        r = walk_forward(series, h, start, end, args.threshold)
+        r = walk_forward(series, h, start, end, args.threshold, exog=exog)
         if len(r["actual"]) == 0:
             print(f"h={h}: 無足夠資料，略過")
             continue
