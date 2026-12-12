@@ -56,12 +56,20 @@ jobs:
             git add data/opensky_*.csv
             if ! git diff --staged --quiet; then
               git commit -m "🛰️ Update OpenSky ADS-B data - $(date +'%Y-%m-%d %H:%M') UTC"
+              pushed=0
               for i in 1 2 3 4; do
-                git push && break
+                if git push; then
+                  pushed=1
+                  break
+                fi
                 echo "Push failed (attempt $i/4), pulling latest changes..."
                 git pull --rebase --autostash -X theirs origin main
                 sleep $((2 ** i))
               done
+              if [ "$pushed" -ne 1 ]; then
+                echo "Failed to push OpenSky CSV results after 4 attempts"
+                exit 1
+              fi
             fi
           else
             echo "⚠️ No OpenSky CSV files found in data/, skipping commit"

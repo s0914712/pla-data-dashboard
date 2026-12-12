@@ -310,8 +310,9 @@ def build_features(series, horizon, threshold=SURGE_THRESHOLD, exog=None):
             if "precipitation_sum" in wx_cols:
                 prev_p = np.log1p(np.clip(wxp["precipitation_sum"].to_numpy(dtype=float), 0.0, None))
                 o["wx_prev_precip_log"] = prev_p
-                o["patrol_x_dry"] = o["patrol_window_elig"].to_numpy(dtype=float) / (
-                    1.0 + np.nan_to_num(prev_p, nan=0.0)
+                elig_arr = o["patrol_window_elig"].to_numpy(dtype=float)
+                o["patrol_x_dry"] = np.where(
+                    np.isnan(prev_p), np.nan, elig_arr / (1.0 + np.where(np.isnan(prev_p), 0.0, prev_p))
                 )
             if "precipitation_hours" in wx_cols:
                 o["wx_prev_precip_hrs"] = wxp["precipitation_hours"].to_numpy(dtype=float)

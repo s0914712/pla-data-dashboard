@@ -216,6 +216,11 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(row_16["patrol_window_elig"], 1.0)
         self.assertGreater(row_16["patrol_x_vis"], 0.0)
         self.assertGreater(row_16["patrol_x_dry"], 0.0)
+        # Missing precipitation_sum on flight-day (2026-01-16 = idx[15]) must keep patrol_x_dry as NaN
+        wx_nan = wx.copy()
+        wx_nan.loc[wx_nan["date"] == idx[15], "precipitation_sum"] = np.nan
+        feat_nan = psm.build_features(s, horizon=1, exog=psm.build_exog_frame(weather_df=wx_nan))
+        self.assertTrue(np.isnan(feat_nan.loc["2026-01-16", "patrol_x_dry"]))
 
 
 class WeatherMergeTests(unittest.TestCase):
