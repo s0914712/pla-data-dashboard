@@ -729,8 +729,8 @@
     <div class="card-custom" id="eventExplorerSection">
         <div class="section-header-inline mb-2">
             <div>
-                <h5 class="mb-1">台海與周邊空域事件互動地圖 (Interactive Event &amp; Airspace Map)</h5>
-                <p class="text-muted mb-0" style="font-size: 0.88rem;">
+                <h5 class="mb-1" data-i18n-zh="台海與周邊空域事件互動地圖 (Interactive Event & Airspace Map)" data-i18n-en="Taiwan Strait & Airspace Interactive Event Map">台海與周邊空域事件互動地圖 (Interactive Event &amp; Airspace Map)</h5>
+                <p class="text-muted mb-0" style="font-size: 0.88rem;" data-i18n-zh="整合 OpenSky ADS-B 自動排程監測與日本防衛省艦機動態；點擊地圖圖層、機場或右側事件清單即可查看詳細說明。" data-i18n-en="Integrating scheduled OpenSky ADS-B monitoring with Japan MOD naval & air reports; click any zone, airport, or event to inspect details.">
                     整合 OpenSky ADS-B 自動排程監測與日本防衛省艦機動態；點擊地圖圖層、機場或右側事件清單即可查看詳細說明。
                 </p>
             </div>
@@ -748,10 +748,10 @@
         </div>
 
         <div class="event-filter-bar" id="eventFilterBar">
-            <button type="button" class="event-filter-btn active" data-filter="all">全部事件</button>
-            <button type="button" class="event-filter-btn" data-filter="opensky">OpenSky 空域／軍機</button>
-            <button type="button" class="event-filter-btn" data-filter="jmod">防衛省艦機事件</button>
-            <button type="button" class="event-filter-btn" data-filter="airports">前沿機場起降</button>
+            <button type="button" class="event-filter-btn active" data-filter="all" data-i18n-zh="全部事件" data-i18n-en="All Events">全部事件</button>
+            <button type="button" class="event-filter-btn" data-filter="opensky" data-i18n-zh="OpenSky 空域／軍機" data-i18n-en="OpenSky Airspace / Mil">OpenSky 空域／軍機</button>
+            <button type="button" class="event-filter-btn" data-filter="jmod" data-i18n-zh="防衛省艦機事件" data-i18n-en="Japan MOD Events">防衛省艦機事件</button>
+            <button type="button" class="event-filter-btn" data-filter="airports" data-i18n-zh="前沿機場起降" data-i18n-en="Frontline Airports">前沿機場起降</button>
         </div>
 
         <div class="row">
@@ -1964,6 +1964,6 @@ function renderEventExplorer() {
 }
 
 </script>
-
+<script src="js/i18n.js"></script>
 </body>
 </html>

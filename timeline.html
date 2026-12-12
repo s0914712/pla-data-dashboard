@@ -787,8 +787,8 @@
     <header class="masthead">
         <div>
             <div class="masthead-kicker">2026 QUARTERLY MARITIME &amp; AIRSPACE CHRONICLE</div>
-            <h1>2026 台海與第一島鏈事件故事軸線</h1>
-            <p class="masthead-sub">
+            <h1 data-i18n-zh="2026 台海與第一島鏈事件故事軸線" data-i18n-en="2026 Taiwan Strait & First Island Chain Chronicle">2026 台海與第一島鏈事件故事軸線</h1>
+            <p class="masthead-sub" data-i18n-zh="以季為單位整合外國軍艦通過台海、日本防衛省明確艦艇進出、台海航警與共機架次波浪軌跡（參考 KnightLab TimelineJS 敘事結構）。" data-i18n-en="Quarterly chronicle integrating foreign warship transits, Japan MOD naval & air movements, MSA warnings, and a synchronized PLA sorties waveform (inspired by KnightLab TimelineJS).">
                 以季為單位整合外國軍艦通過台海、日本防衛省明確艦艇進出、台海航警與共機架次波浪軌跡（參考 KnightLab TimelineJS 敘事結構）。
             </p>
         </div>
@@ -798,13 +798,13 @@
 
     <div class="filter-bar">
         <div class="filter-pills" id="filterPills">
-            <button type="button" class="filter-pill active" data-filter="all">全部事件</button>
-            <button type="button" class="filter-pill" data-filter="foreign_transit">外國軍艦通過台海</button>
-            <button type="button" class="filter-pill" data-filter="jmod_ship">防衛省艦艇進出</button>
-            <button type="button" class="filter-pill" data-filter="pla_surge">共機爆量日 (&ge;20)</button>
-            <button type="button" class="filter-pill" data-filter="msa_warning">台海航警演訓</button>
+            <button type="button" class="filter-pill active" data-filter="all" data-i18n-zh="全部事件" data-i18n-en="All Events">全部事件</button>
+            <button type="button" class="filter-pill" data-filter="foreign_transit" data-i18n-zh="外國軍艦通過台海" data-i18n-en="Foreign Strait Transits">外國軍艦通過台海</button>
+            <button type="button" class="filter-pill" data-filter="jmod_ship" data-i18n-zh="防衛省艦艇進出" data-i18n-en="Japan MOD Warships">防衛省艦艇進出</button>
+            <button type="button" class="filter-pill" data-filter="pla_surge" data-i18n-zh="共機爆量日 (≥20)" data-i18n-en="PLA Surge Days (≥20)">共機爆量日 (&ge;20)</button>
+            <button type="button" class="filter-pill" data-filter="msa_warning" data-i18n-zh="台海航警演訓" data-i18n-en="MSA Warnings">台海航警演訓</button>
         </div>
-        <div class="keyboard-hint">鍵盤 ← / → 切換故事頁</div>
+        <div class="keyboard-hint" data-i18n-zh="鍵盤 ← / → 切換故事頁" data-i18n-en="Use ← / → keys to navigate">鍵盤 ← / → 切換故事頁</div>
     </div>
 
     <section class="split-stage">
@@ -824,7 +824,7 @@
         <aside class="wave-panel">
             <div class="wave-header">
                 <div>
-                    <h3>共機架次波浪軌跡</h3>
+                    <h3 data-i18n-zh="共機架次波浪軌跡" data-i18n-en="PLA Sorties Waveform">共機架次波浪軌跡</h3>
                     <div class="wave-sub" id="waveSubLabel">2026 Q1 · 逐日平滑波形</div>
                 </div>
                 <div class="wave-readout" id="waveReadout">- 架次</div>
@@ -834,9 +834,9 @@
                 <div class="wave-tooltip" id="waveTooltip"></div>
             </div>
             <div class="wave-legend">
-                <span><i class="dot-swatch" style="background:var(--wave-cyan)"></i>&lt;20 常態波段</span>
-                <span><i class="dot-swatch" style="background:var(--wave-red)"></i>&ge;20 爆量波峰</span>
-                <span><i class="dot-swatch" style="background:#fff"></i>當前故事節點</span>
+                <span><i class="dot-swatch" style="background:var(--wave-cyan)"></i><span data-i18n-zh="<20 常態波段" data-i18n-en="<20 Normal">&lt;20 常態波段</span></span>
+                <span><i class="dot-swatch" style="background:var(--wave-red)"></i><span data-i18n-zh="≥20 爆量波峰" data-i18n-en="≥20 Surge">&ge;20 爆量波峰</span></span>
+                <span><i class="dot-swatch" style="background:#fff"></i><span data-i18n-zh="當前故事節點" data-i18n-en="Active Event">當前故事節點</span></span>
             </div>
         </aside>
     </section>
@@ -845,8 +845,8 @@
         <div class="scrubber-head">
             <span id="scrubberSummary">本季時間軸</span>
             <div class="scrubber-controls">
-                <button type="button" id="scrollLeftBtn">&laquo; 往前</button>
-                <button type="button" id="scrollRightBtn">往後 &raquo;</button>
+                <button type="button" id="scrollLeftBtn" data-i18n-zh="« 往前" data-i18n-en="« Prev">&laquo; 往前</button>
+                <button type="button" id="scrollRightBtn" data-i18n-zh="往後 »" data-i18n-en="Next »">往後 &raquo;</button>
             </div>
         </div>
         <div class="scrubber-track" id="scrubberTrack"></div>
@@ -874,20 +874,51 @@
 
 <script>
 const QUARTERS = [
-    { id: 'Q1', title: '第一季 (1–3月)', start: '2026-01-01', end: '2026-03-31', months: [1, 2, 3] },
-    { id: 'Q2', title: '第二季 (4–6月)', start: '2026-04-01', end: '2026-06-30', months: [4, 5, 6] },
-    { id: 'Q3', title: '第三季 (7–9月)', start: '2026-07-01', end: '2026-09-30', months: [7, 8, 9] },
-    { id: 'Q4', title: '第四季 (10–12月)', start: '2026-10-01', end: '2026-12-31', months: [10, 11, 12] }
+    { id: 'Q1', title: '第一季 (1–3月)', titleEn: 'Q1 (Jan–Mar)', start: '2026-01-01', end: '2026-03-31', months: [1, 2, 3] },
+    { id: 'Q2', title: '第二季 (4–6月)', titleEn: 'Q2 (Apr–Jun)', start: '2026-04-01', end: '2026-06-30', months: [4, 5, 6] },
+    { id: 'Q3', title: '第三季 (7–9月)', titleEn: 'Q3 (Jul–Sep)', start: '2026-07-01', end: '2026-09-30', months: [7, 8, 9] },
+    { id: 'Q4', title: '第四季 (10–12月)', titleEn: 'Q4 (Oct–Dec)', start: '2026-10-01', end: '2026-12-31', months: [10, 11, 12] }
 ];
 
 const CAT_META = {
-    cover: { label: '季度總覽', color: '#112236' },
-    foreign_transit: { label: '外國軍艦通過台海', color: '#0D6E8A' },
-    jmod_ship: { label: '防衛省艦艇進出', color: '#C46A1B' },
-    pla_surge: { label: '共機爆量日', color: '#B8292F' },
-    msa_warning: { label: '台海航警演訓', color: '#6B4C8A' },
-    jmod_air: { label: '防衛省軍機動態', color: '#3B6998' }
+    cover: { label: '季度總覽', labelEn: 'Quarter Overview', color: '#112236' },
+    foreign_transit: { label: '外國軍艦通過台海', labelEn: 'Foreign Strait Transit', color: '#0D6E8A' },
+    jmod_ship: { label: '防衛省艦艇進出', labelEn: 'Japan MOD Warship', color: '#C46A1B' },
+    pla_surge: { label: '共機爆量日', labelEn: 'PLA Surge Day', color: '#B8292F' },
+    msa_warning: { label: '台海航警演訓', labelEn: 'MSA Warning', color: '#6B4C8A' },
+    jmod_air: { label: '防衛省軍機動態', labelEn: 'Japan MOD Aircraft', color: '#3B6998' }
 };
+
+function isEnLang() {
+    return Boolean(window.PlaI18n && window.PlaI18n.getLang() === 'en');
+}
+
+function trText(val) {
+    if (!isEnLang()) return val;
+    const map = {
+        '中國': 'China',
+        '俄羅斯': 'Russia',
+        '中國、俄羅斯': 'China & Russia',
+        '與那國海峽': 'Yonaguni Strait',
+        '宮古海峽': 'Miyako Strait',
+        '大禹海峽': 'Osumi Strait',
+        '大隅海峽': 'Osumi Strait',
+        '對馬海峽': 'Tsushima Strait',
+        '台灣海峽': 'Taiwan Strait',
+        '第一島鏈周邊海域': 'First Island Chain Waters',
+        '西太平洋／周邊海域': 'Western Pacific / Adjacent Waters',
+        '← 進入東海': '← Inbound to East China Sea',
+        '→ 駛向太平洋／日本海': '→ Outbound to Pacific / Sea of Japan',
+        '海域航行／演訓': 'Naval Transit / Exercise',
+        '台灣海峽公開穿越': 'Public Taiwan Strait Transit',
+        '未指明艦型': 'Unspecified Vessel Class'
+    };
+    let out = String(val ?? '');
+    Object.entries(map).forEach(([zh, en]) => {
+        out = out.split(zh).join(en);
+    });
+    return out;
+}
 
 let activeQuarter = 'Q1';
 let activeFilter = 'all';
@@ -1151,6 +1182,7 @@ function getQuarterStats(qId) {
 function renderQuarterCards() {
     const grid = document.getElementById('quarterGrid');
     grid.innerHTML = '';
+    const isEn = isEnLang();
     QUARTERS.forEach(q => {
         const st = getQuarterStats(q.id);
         const btn = document.createElement('button');
@@ -1158,12 +1190,12 @@ function renderQuarterCards() {
         btn.className = 'quarter-card' + (q.id === activeQuarter ? ' active' : '');
         btn.dataset.quarter = q.id;
         btn.innerHTML = `
-            <div class="q-label"><span>2026 ${q.id}</span><span>${st.eventCount} 事件</span></div>
-            <div class="q-title">${q.title}</div>
+            <div class="q-label"><span>2026 ${q.id}</span><span>${st.eventCount} ${isEn ? 'Events' : '事件'}</span></div>
+            <div class="q-title">${isEn ? q.titleEn : q.title}</div>
             <div class="q-metrics">
-                <span>艦艇進出 ${st.shipCount}</span>
-                <span>爆量 ${st.surgeDays} 天</span>
-                <span>峰值 ${Math.round(st.maxSorties)} 架次</span>
+                <span>${isEn ? 'Warships' : '艦艇進出'} ${st.shipCount}</span>
+                <span>${isEn ? 'Surges' : '爆量'} ${st.surgeDays}${isEn ? 'd' : ' 天'}</span>
+                <span>${isEn ? 'Peak' : '峰值'} ${Math.round(st.maxSorties)}${isEn ? '' : ' 架次'}</span>
             </div>
         `;
         btn.addEventListener('click', () => selectQuarter(q.id));
@@ -1184,11 +1216,14 @@ function rebuildSlidesAndRender(startIdx) {
     const evs = (quarterEvents[activeQuarter] || []).filter(e => activeFilter === 'all' || e.category === activeFilter);
     const st = getQuarterStats(activeQuarter);
 
+    const isEn = isEnLang();
     const coverSlide = {
         id: `cover-${activeQuarter}`,
         date: qObj.start,
         category: 'cover',
-        headline: `2026 ${activeQuarter} ${qObj.title} 台海與第一島鏈態勢總覽`,
+        headline: isEn
+            ? `2026 ${activeQuarter} ${qObj.titleEn} Taiwan Strait & First Island Chain Overview`
+            : `2026 ${activeQuarter} ${qObj.title} 台海與第一島鏈態勢總覽`,
         isCover: true,
         stats: st,
         explicitList: (quarterEvents[activeQuarter] || []).filter(e => e.category === 'foreign_transit')
@@ -1222,29 +1257,31 @@ function goSlide(idx) {
 function renderStorySlide(slide) {
     const body = document.getElementById('storyBody');
     const meta = CAT_META[slide.category] || CAT_META.cover;
+    const isEn = isEnLang();
+    const catLabel = isEn ? (meta.labelEn || meta.label) : meta.label;
 
     if (slide.isCover) {
         const st = slide.stats;
         const foreignHtml = slide.explicitList.length
-            ? slide.explicitList.map(f => `<li><strong>${escapeHtml(f.date)}</strong> — ${escapeHtml(f.explicitShip.ships)} (${escapeHtml(f.explicitShip.country)})</li>`).join('')
-            : '<li>本季目前無公開外國軍艦通過台海紀錄</li>';
+            ? slide.explicitList.map(f => `<li><strong>${escapeHtml(f.date)}</strong> — ${escapeHtml(f.explicitShip.ships)} (${escapeHtml(trText(f.explicitShip.country))})</li>`).join('')
+            : `<li>${isEn ? 'No public foreign warship Taiwan Strait transits recorded this quarter' : '本季目前無公開外國軍艦通過台海紀錄'}</li>`;
         body.innerHTML = `
             <div class="slide-kicker">
                 <span class="date-chip">2026 ${activeQuarter}</span>
-                <span class="cat-badge" style="background:${meta.color}">${meta.label}</span>
+                <span class="cat-badge" style="background:${meta.color}">${catLabel}</span>
             </div>
             <h2 class="slide-headline">${escapeHtml(slide.headline)}</h2>
             <div class="cover-stats">
-                <div class="cover-stat-box"><div class="num">${st.eventCount}</div><div class="lbl">收錄事件數</div></div>
-                <div class="cover-stat-box"><div class="num">${st.shipCount}</div><div class="lbl">明確艦船進出</div></div>
-                <div class="cover-stat-box"><div class="num">${Math.round(st.totalSorties)}</div><div class="lbl">季累計共機架次</div></div>
-                <div class="cover-stat-box"><div class="num">${Math.round(st.maxSorties)}</div><div class="lbl">單日最高架次</div></div>
+                <div class="cover-stat-box"><div class="num">${st.eventCount}</div><div class="lbl">${isEn ? 'Curated Events' : '收錄事件數'}</div></div>
+                <div class="cover-stat-box"><div class="num">${st.shipCount}</div><div class="lbl">${isEn ? 'Explicit Warships' : '明確艦船進出'}</div></div>
+                <div class="cover-stat-box"><div class="num">${Math.round(st.totalSorties)}</div><div class="lbl">${isEn ? 'Quarterly Sorties' : '季累計共機架次'}</div></div>
+                <div class="cover-stat-box"><div class="num">${Math.round(st.maxSorties)}</div><div class="lbl">${isEn ? 'Single-Day Peak' : '單日最高架次'}</div></div>
             </div>
             <div class="ship-manifest is-foreign">
-                <div class="ship-manifest-title">本季外國軍艦通過台灣海峽紀錄</div>
+                <div class="ship-manifest-title">${isEn ? 'FOREIGN WARSHIP TAIWAN STRAIT TRANSITS' : '本季外國軍艦通過台灣海峽紀錄'}</div>
                 <ul style="margin:0;padding-left:1.3rem;font-size:1.02rem;line-height:1.8;">${foreignHtml}</ul>
             </div>
-            <button type="button" class="cta-start" id="btnStartQuarter">開始瀏覽本季事件 &rarr;</button>
+            <button type="button" class="cta-start" id="btnStartQuarter">${isEn ? 'Start Quarter Story &rarr;' : '開始瀏覽本季事件 &rarr;'}</button>
         `;
         const startBtn = document.getElementById('btnStartQuarter');
         if (startBtn) {
@@ -1263,12 +1300,12 @@ function renderStorySlide(slide) {
         const es = slide.explicitShip;
         manifestHtml = `
             <div class="ship-manifest ${slide.category === 'foreign_transit' ? 'is-foreign' : ''}">
-                <div class="ship-manifest-title">明確艦船進出紀錄 (EXPLICIT WARSHIP MANIFEST)</div>
+                <div class="ship-manifest-title">${isEn ? 'EXPLICIT WARSHIP MANIFEST' : '明確艦船進出紀錄 (EXPLICIT WARSHIP MANIFEST)'}</div>
                 <div class="manifest-grid">
-                    <div class="manifest-item"><strong>艦名 / 艦型</strong><span>${escapeHtml(es.ships)}${es.hull ? ` (${escapeHtml(es.hull)})` : ''}</span></div>
-                    <div class="manifest-item"><strong>國籍</strong><span>${escapeHtml(es.country)}</span></div>
-                    <div class="manifest-item"><strong>通過水道 / 海峽</strong><span>${escapeHtml(es.waterway)}</span></div>
-                    <div class="manifest-item"><strong>進出方向</strong><span>${escapeHtml(es.direction)}</span></div>
+                    <div class="manifest-item"><strong>${isEn ? 'Vessel / Class' : '艦名 / 艦型'}</strong><span>${escapeHtml(trText(es.ships))}${es.hull ? ` (${escapeHtml(es.hull)})` : ''}</span></div>
+                    <div class="manifest-item"><strong>${isEn ? 'Nationality' : '國籍'}</strong><span>${escapeHtml(trText(es.country))}</span></div>
+                    <div class="manifest-item"><strong>${isEn ? 'Waterway / Strait' : '通過水道 / 海峽'}</strong><span>${escapeHtml(trText(es.waterway))}</span></div>
+                    <div class="manifest-item"><strong>${isEn ? 'Direction' : '進出方向'}</strong><span>${escapeHtml(trText(es.direction))}</span></div>
                 </div>
             </div>
         `;
@@ -1277,23 +1314,26 @@ function renderStorySlide(slide) {
     body.innerHTML = `
         <div class="slide-kicker">
             <span class="date-chip">${escapeHtml(slide.date)}</span>
-            <span class="cat-badge" style="background:${meta.color}">${meta.label}</span>
+            <span class="cat-badge" style="background:${meta.color}">${catLabel}</span>
         </div>
         <h2 class="slide-headline">${escapeHtml(slide.headline)}</h2>
         ${manifestHtml}
         <p class="slide-narrative">${escapeHtml(slide.narrative)}</p>
         <div class="slide-context-strip">
-            <span>當日共機: <strong>${Math.round(dayInfo.sorties)} 架次</strong></span>
-            <span>當日共艦: <strong>${Math.round(dayInfo.vessels)} 艘次</strong></span>
-            ${isSurge ? '<span class="surge-callout">⚠ 共機爆量日 (&ge;20)</span>' : ''}
-            ${slide.sourceUrl ? `<a class="source-btn" href="${escapeHtml(slide.sourceUrl)}" target="_blank" rel="noopener noreferrer">來源: ${escapeHtml(slide.sourceLabel)} &nearr;</a>` : `<span>來源: ${escapeHtml(slide.sourceLabel)}</span>`}
+            <span>${isEn ? 'PLA Aircraft' : '當日共機'}: <strong>${Math.round(dayInfo.sorties)} ${isEn ? 'sorties' : '架次'}</strong></span>
+            <span>${isEn ? 'PLAN Vessels' : '當日共艦'}: <strong>${Math.round(dayInfo.vessels)} ${isEn ? 'vessels' : '艘次'}</strong></span>
+            ${isSurge ? `<span class="surge-callout">${isEn ? '⚠ PLA Surge Day (≥20)' : '⚠ 共機爆量日 (&ge;20)'}</span>` : ''}
+            ${slide.sourceUrl ? `<a class="source-btn" href="${escapeHtml(slide.sourceUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Source' : '來源'}: ${escapeHtml(slide.sourceLabel)} &nearr;</a>` : `<span>${isEn ? 'Source' : '來源'}: ${escapeHtml(slide.sourceLabel)}</span>`}
         </div>
     `;
 }
 
 function renderScrubber(evs) {
     const track = document.getElementById('scrubberTrack');
-    document.getElementById('scrubberSummary').textContent = `2026 ${activeQuarter} 時間軸（${evs.length} 筆事件）`;
+    const isEn = isEnLang();
+    document.getElementById('scrubberSummary').textContent = isEn
+        ? `2026 ${activeQuarter} Timeline (${evs.length} events)`
+        : `2026 ${activeQuarter} 時間軸（${evs.length} 筆事件）`;
     track.innerHTML = '';
 
     evs.forEach((ev, idx) => {
@@ -1329,24 +1369,28 @@ function syncScrubberActive(slideId) {
 
 function renderManifestTable(evs) {
     const tbody = document.getElementById('manifestBody');
-    document.getElementById('manifestTitle').textContent = `2026 ${activeQuarter} 明確艦船進出總覽`;
+    const isEn = isEnLang();
+    document.getElementById('manifestTitle').textContent = isEn
+        ? `2026 ${activeQuarter} Explicit Warship Transits`
+        : `2026 ${activeQuarter} 明確艦船進出總覽`;
     const shipEvs = evs.filter(e => e.explicitShip);
     if (shipEvs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--slate);">本季無明確艦船紀錄</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--slate);">${isEn ? 'No explicit warship records this quarter' : '本季無明確艦船紀錄'}</td></tr>`;
         return;
     }
     tbody.innerHTML = '';
     shipEvs.forEach(ev => {
         const dayInfo = dailySortiesMap.get(ev.date) || { sorties: 0 };
         const es = ev.explicitShip;
+        const meta = CAT_META[ev.category];
         const tr = document.createElement('tr');
         tr.className = 'manifest-row';
         tr.innerHTML = `
             <td style="font-family:var(--font-mono);white-space:nowrap;">${escapeHtml(ev.date)}</td>
-            <td>${escapeHtml(CAT_META[ev.category]?.label || '')}</td>
-            <td>${escapeHtml(es.country)}</td>
-            <td><strong>${escapeHtml(es.ships)}</strong>${es.hull ? ` <small>(${escapeHtml(es.hull)})</small>` : ''}</td>
-            <td>${escapeHtml(es.waterway)} · ${escapeHtml(es.direction)}</td>
+            <td>${escapeHtml(isEn ? (meta?.labelEn || '') : (meta?.label || ''))}</td>
+            <td>${escapeHtml(trText(es.country))}</td>
+            <td><strong>${escapeHtml(trText(es.ships))}</strong>${es.hull ? ` <small>(${escapeHtml(es.hull)})</small>` : ''}</td>
+            <td>${escapeHtml(trText(es.waterway))} · ${escapeHtml(trText(es.direction))}</td>
             <td style="font-family:var(--font-mono);">${Math.round(dayInfo.sorties)}</td>
         `;
         tr.addEventListener('click', () => {
@@ -1403,9 +1447,14 @@ function renderWaveChart(activeSlide) {
     const padTop = 22, padBot = 20, leftX = 48, rightX = 342;
     const maxSorties = Math.max(30, ...series.map(p => p.sorties));
 
-    document.getElementById('waveSubLabel').textContent = `2026 ${activeQuarter} · ${series.length} 日平滑波形`;
+    const isEn = isEnLang();
+    document.getElementById('waveSubLabel').textContent = isEn
+        ? `2026 ${activeQuarter} · ${series.length}-day smooth wave`
+        : `2026 ${activeQuarter} · ${series.length} 日平滑波形`;
     const activeDay = dailySortiesMap.get(activeSlide.date) || { sorties: 0 };
-    document.getElementById('waveReadout').textContent = `${Math.round(activeDay.sorties)} 架次`;
+    document.getElementById('waveReadout').textContent = isEn
+        ? `${Math.round(activeDay.sorties)} sorties`
+        : `${Math.round(activeDay.sorties)} 架次`;
 
     const yForIdx = i => padTop + (i / Math.max(1, series.length - 1)) * (H - padTop - padBot);
     const xForVal = v => leftX + (v / maxSorties) * (rightX - leftX);
@@ -1418,11 +1467,14 @@ function renderWaveChart(activeSlide) {
     // Month labels
     let monthMarks = '';
     let seenMonth = '';
+    const enMonths = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     pts.forEach(p => {
         const m = p.date.slice(5, 7);
         if (m !== seenMonth) {
             seenMonth = m;
-            monthMarks += `<text x="6" y="${(p.y + 4).toFixed(1)}" fill="#94A3B8" font-size="12" font-family="JetBrains Mono">${parseInt(m, 10)}月</text>`;
+            const mNum = parseInt(m, 10);
+            const mTxt = isEn ? enMonths[mNum] : `${mNum}月`;
+            monthMarks += `<text x="6" y="${(p.y + 4).toFixed(1)}" fill="#94A3B8" font-size="12" font-family="JetBrains Mono">${mTxt}</text>`;
             monthMarks += `<line x1="${leftX}" y1="${p.y.toFixed(1)}" x2="${rightX}" y2="${p.y.toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
         }
     });
@@ -1489,7 +1541,9 @@ function renderWaveChart(activeSlide) {
         tooltip.style.display = 'block';
         tooltip.style.left = `${Math.min(rect.width - 170, Math.max(8, e.clientX - rect.left + 10))}px`;
         tooltip.style.top = `${Math.max(8, e.clientY - rect.top - 28)}px`;
-        tooltip.textContent = `${pt.date} · 共機 ${Math.round(pt.sorties)} · 共艦 ${Math.round(pt.vessels)}`;
+        tooltip.textContent = isEn
+            ? `${pt.date} · Air ${Math.round(pt.sorties)} · Sea ${Math.round(pt.vessels)}`
+            : `${pt.date} · 共機 ${Math.round(pt.sorties)} · 共艦 ${Math.round(pt.vessels)}`;
     };
     svg.onmouseleave = () => { tooltip.style.display = 'none'; };
     svg.onclick = e => {
@@ -1513,6 +1567,11 @@ function renderWaveChart(activeSlide) {
 }
 
 window.addEventListener('load', initTimelinePage);
+window.addEventListener('pla-lang-change', () => {
+    renderQuarterCards();
+    rebuildSlidesAndRender(activeSlideIdx);
+});
 </script>
+<script src="js/i18n.js"></script>
 </body>
 </html>
