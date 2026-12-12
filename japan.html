@@ -1603,9 +1603,12 @@ function initEventExplorerMap() {
     if (!el) return;
 
     eventExplorerMap = L.map('eventExplorerMap').setView([23.8, 121.6], isMobile ? 5 : 6);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+    const osmBase = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
     }).addTo(eventExplorerMap);
+    const oceanBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri'
+    });
 
     openskyZoneLayer = L.layerGroup().addTo(eventExplorerMap);
     openskyAirportLayer = L.layerGroup().addTo(eventExplorerMap);
@@ -1613,7 +1616,10 @@ function initEventExplorerMap() {
     jmodRecentLayer = L.layerGroup().addTo(eventExplorerMap);
 
     L.control.layers(
-        null,
+        {
+            '標準海陸圖 (OSM)': osmBase,
+            '海洋底圖 (Esri Ocean)': oceanBase
+        },
         {
             'OpenSky 監測空域': openskyZoneLayer,
             'OpenSky 前沿機場': openskyAirportLayer,
