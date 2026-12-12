@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <title>2026 台海與第一島鏈事件故事軸線 | PLA Data Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="2026 年以季為單位的台海與第一島鏈艦機事件故事軸線，整合外國軍艦通過、日本防衛省艦艇進出、台海航警與右側共機架次波浪軌跡。">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <style>
+        :root {
+            --paper: #F4F1EA;
+            --paper-card: #FCFBF7;
+            --paper-border: #DDD6C8;
+            --ink: #112236;
+            --slate: #52657A;
+            --navy-panel: #0E1D30;
+            --navy-panel-2: #152840;
+            --teal: #0D6E8A;
+            --amber: #C46A1B;
+            --crimson: #B8292F;
+            --plum: #6B4C8A;
+            --steel: #3B6998;
+            --wave-cyan: #38BDF8;
+            --wave-amber: #F59E0B;
+            --wave-red: #EF4444;
+            --font-serif: 'Noto Serif TC', Georgia, serif;
+            --font-sans: 'Noto Sans TC', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            color: var(--ink);
+            background-color: var(--paper);
+            background-image:
+                linear-gradient(to right, rgba(17, 34, 54, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 34, 54, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+            line-height: 1.6;
+        }
+
+        /* Top Masthead Nav */
+        .top-nav {
+            background: var(--navy-panel);
+            color: #fff;
+            border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+        }
+
+        .top-nav-inner {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 0.03em;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.9rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.78);
+            text-decoration: none;
+            font-size: 0.86rem;
+            padding: 0.25rem 0.45rem;
+            border-radius: 4px;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            background: rgba(56, 189, 248, 0.18);
+        }
+
+        .container-main {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        /* Editorial Masthead */
+        .masthead {
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 1.1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .masthead-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--teal);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .masthead h1 {
+            font-family: var(--font-serif);
+            font-weight: 900;
+            font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .masthead-sub {
+            color: var(--slate);
+            font-size: 0.92rem;
+            margin: 0.35rem 0 0;
+        }
+
+        /* Quarter Cards */
+        .quarter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .quarter-card {
+            background: var(--paper-card);
+            border: 1.5px solid var(--paper-border);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+            position: relative;
+        }
+
+        .quarter-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--ink);
+        }
+
+        .quarter-card.active {
+            background: var(--navy-panel);
+            color: #fff;
+            border-color: var(--navy-panel);
+            box-shadow: 0 8px 20px rgba(14, 29, 48, 0.22);
+        }
+
+        .quarter-card .q-label {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--teal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quarter-card.active .q-label {
+            color: var(--wave-cyan);
+        }
+
+        .quarter-card .q-title {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin: 0.2rem 0 0.4rem;
+        }
+
+        .quarter-card .q-metrics {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--slate);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .quarter-card.active .q-metrics {
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .filter-pill {
+            border: 1px solid var(--paper-border);
+            background: var(--paper-card);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 0.32rem 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--ink);
+        }
+
+        .filter-pill.active {
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink);
+        }
+
+        .keyboard-hint {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--slate);
+        }
+
+        /* Main Split Stage */
+        .split-stage {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 360px;
+            gap: 1.15rem;
+            align-items: stretch;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Left: KnightLab-inspired Story Slide */
+        .story-stage {
+            background: var(--paper-card);
+            border: 1.5px solid var(--paper-border);
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(17, 34, 54, 0.07);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 540px;
+            overflow: hidden;
+        }
+
+        .story-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 1.4rem;
+            border-bottom: 1px solid var(--paper-border);
+            background: rgba(244, 241, 234, 0.65);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        .story-body {
+            padding: 1.6rem 3.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 64px;
+            border: 1px solid var(--paper-border);
+            background: rgba(252, 251, 247, 0.92);
+            color: var(--ink);
+            font-size: 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, color 0.15s;
+            z-index: 5;
+        }
+
+        .nav-arrow:hover:not(:disabled) {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-arrow.prev { left: 0.55rem; }
+        .nav-arrow.next { right: 0.55rem; }
+
+        .slide-kicker {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .date-chip {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--ink);
+            background: #EAE4D7;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .cat-badge {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #fff;
+            padding: 0.2rem 0.65rem;
+            border-radius: 4px;
+        }
+
+        .slide-headline {
+            font-family: var(--font-serif);
+            font-weight: 900;
+            font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+            line-height: 1.32;
+            margin: 0 0 1rem;
+            color: var(--ink);
+        }
+
+        /* Explicit Ship Manifest Box */
+        .ship-manifest {
+            background: #F0EDE4;
+            border: 1px solid #D5CEBE;
+            border-left: 4px solid var(--amber);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .ship-manifest.is-foreign {
+            border-left-color: var(--teal);
+        }
+
+        .ship-manifest-title {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--slate);
+            margin-bottom: 0.55rem;
+        }
+
+        .manifest-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem 1rem;
+            font-size: 0.86rem;
+        }
+
+        .manifest-item strong {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--slate);
+            font-weight: 600;
+        }
+
+        .manifest-item span {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .slide-narrative {
+            font-size: 0.96rem;
+            color: #243548;
+            line-height: 1.72;
+            margin-bottom: 1rem;
+        }
+
+        .slide-context-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--paper-border);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--slate);
+        }
+
+        .surge-callout {
+            background: rgba(184, 41, 47, 0.12);
+            color: var(--crimson);
+            border: 1px solid rgba(184, 41, 47, 0.3);
+            padding: 0.18rem 0.55rem;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .source-btn {
+            display: inline-block;
+            margin-left: auto;
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .source-btn:hover { text-decoration: underline; }
+
+        .cover-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin: 1rem 0 1.15rem;
+        }
+
+        .cover-stat-box {
+            background: #F0EDE4;
+            border-radius: 8px;
+            padding: 0.7rem 0.8rem;
+            border: 1px solid var(--paper-border);
+        }
+
+        .cover-stat-box .num {
+            font-family: var(--font-mono);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .cover-stat-box .lbl {
+            font-size: 0.75rem;
+            color: var(--slate);
+        }
+
+        .cta-start {
+            align-self: flex-start;
+            background: var(--navy-panel);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .cta-start:hover { background: var(--teal); }
+
+        /* Right: Vertical Wavy PLA Sorties Waveform */
+        .wave-panel {
+            background: linear-gradient(180deg, var(--navy-panel) 0%, #091423 100%);
+            color: #E2E8F0;
+            border-radius: 12px;
+            padding: 1rem 1rem 0.85rem;
+            box-shadow: 0 8px 26px rgba(14, 29, 48, 0.25);
+            display: flex;
+            flex-direction: column;
+            min-height: 540px;
+            position: relative;
+        }
+
+        .wave-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .wave-header h3 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            margin: 0;
+            color: #fff;
+        }
+
+        .wave-header .wave-sub {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #94A3B8;
+        }
+
+        .wave-readout {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--wave-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .wave-svg-wrap {
+            flex: 1;
+            position: relative;
+            min-height: 410px;
+        }
+
+        #sortiesWaveSvg {
+            width: 100%;
+            height: 100%;
+            min-height: 410px;
+            display: block;
+            cursor: crosshair;
+        }
+
+        .wave-tooltip {
+            position: absolute;
+            pointer-events: none;
+            background: rgba(9, 20, 35, 0.94);
+            color: #fff;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            white-space: nowrap;
+            display: none;
+            z-index: 10;
+        }
+
+        .wave-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #94A3B8;
+            padding-top: 0.55rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        .wave-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .dot-swatch {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Bottom KnightLab-Style Chronological Scrubber */
+        .scrubber-card {
+            background: var(--paper-card);
+            border: 1.5px solid var(--paper-border);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .scrubber-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--slate);
+        }
+
+        .scrubber-controls button {
+            border: 1px solid var(--paper-border);
+            background: #fff;
+            color: var(--ink);
+            border-radius: 4px;
+            padding: 0.2rem 0.55rem;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+        }
+
+        .scrubber-track {
+            display: flex;
+            gap: 0.6rem;
+            overflow-x: auto;
+            padding: 0.35rem 0.25rem 0.65rem;
+            scroll-behavior: smooth;
+        }
+
+        .flag-card {
+            flex: 0 0 185px;
+            background: #fff;
+            border: 1px solid var(--paper-border);
+            border-top: 4px solid var(--steel);
+            border-radius: 6px;
+            padding: 0.5rem 0.65rem;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+        }
+
+        .flag-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(17, 34, 54, 0.1);
+        }
+
+        .flag-card.active {
+            background: var(--navy-panel);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(14, 29, 48, 0.24);
+        }
+
+        .flag-date {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--slate);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .flag-card.active .flag-date {
+            color: var(--wave-cyan);
+        }
+
+        .flag-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Explicit Warship Manifest Table */
+        .manifest-section {
+            background: var(--paper-card);
+            border: 1.5px solid var(--paper-border);
+            border-radius: 12px;
+            padding: 1.15rem 1.25rem;
+        }
+
+        .manifest-section h2 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin: 0 0 0.75rem;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            max-height: 380px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        th {
+            background: var(--navy-panel);
+            color: #fff;
+            text-align: left;
+            padding: 0.55rem 0.7rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 0.55rem 0.7rem;
+            border-bottom: 1px solid var(--paper-border);
+            vertical-align: top;
+        }
+
+        tr.manifest-row {
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        tr.manifest-row:hover {
+            background: #EAE4D7;
+        }
+
+        @media (max-width: 991px) {
+            .quarter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .split-stage {
+                grid-template-columns: 1fr;
+            }
+            .story-body {
+                padding: 1.25rem 2.7rem;
+            }
+            .cover-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .manifest-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <div class="top-nav-inner">
+        <a class="brand" href="index.html">PLA Data Dashboard</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="prediction.html">ML Prediction</a>
+            <a href="weather.html">Airport Weather</a>
+            <a href="japan.html">Japan MOD</a>
+            <a href="transits.html">Strait Transits</a>
+            <a href="timeline.html" class="active">2026 Timeline</a>
+            <a href="news.html">News</a>
+            <a href="download.html">Download</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-main">
+    <header class="masthead">
+        <div>
+            <div class="masthead-kicker">2026 QUARTERLY MARITIME &amp; AIRSPACE CHRONICLE</div>
+            <h1>2026 台海與第一島鏈事件故事軸線</h1>
+            <p class="masthead-sub">
+                以季為單位整合外國軍艦通過台海、日本防衛省明確艦艇進出、台海航警與共機架次波浪軌跡（參考 KnightLab TimelineJS 敘事結構）。
+            </p>
+        </div>
+    </header>
+
+    <section class="quarter-grid" id="quarterGrid"></section>
+
+    <div class="filter-bar">
+        <div class="filter-pills" id="filterPills">
+            <button type="button" class="filter-pill active" data-filter="all">全部事件</button>
+            <button type="button" class="filter-pill" data-filter="foreign_transit">外國軍艦通過台海</button>
+            <button type="button" class="filter-pill" data-filter="jmod_ship">防衛省艦艇進出</button>
+            <button type="button" class="filter-pill" data-filter="pla_surge">共機爆量日 (&ge;20)</button>
+            <button type="button" class="filter-pill" data-filter="msa_warning">台海航警演訓</button>
+        </div>
+        <div class="keyboard-hint">鍵盤 ← / → 切換故事頁</div>
+    </div>
+
+    <section class="split-stage">
+        <div class="story-stage">
+            <div class="story-topbar">
+                <span id="storyQuarterLabel">2026 Q1</span>
+                <span id="storyCounter">0 / 0</span>
+            </div>
+            <button type="button" class="nav-arrow prev" id="btnPrev" aria-label="Previous event">&lsaquo;</button>
+            <button type="button" class="nav-arrow next" id="btnNext" aria-label="Next event">&rsaquo;</button>
+            <div class="story-body" id="storyBody">
+                <p>正在載入 2026 年事件資料...</p>
+            </div>
+        </div>
+
+        <aside class="wave-panel">
+            <div class="wave-header">
+                <div>
+                    <h3>共機架次波浪軌跡</h3>
+                    <div class="wave-sub" id="waveSubLabel">2026 Q1 · 逐日平滑波形</div>
+                </div>
+                <div class="wave-readout" id="waveReadout">- 架次</div>
+            </div>
+            <div class="wave-svg-wrap" id="waveSvgWrap">
+                <svg id="sortiesWaveSvg" viewBox="0 0 320 460" preserveAspectRatio="none"></svg>
+                <div class="wave-tooltip" id="waveTooltip"></div>
+            </div>
+            <div class="wave-legend">
+                <span><i class="dot-swatch" style="background:var(--wave-cyan)"></i>&lt;20 常態波段</span>
+                <span><i class="dot-swatch" style="background:var(--wave-red)"></i>&ge;20 爆量波峰</span>
+                <span><i class="dot-swatch" style="background:#fff"></i>當前故事節點</span>
+            </div>
+        </aside>
+    </section>
+
+    <section class="scrubber-card">
+        <div class="scrubber-head">
+            <span id="scrubberSummary">本季時間軸</span>
+            <div class="scrubber-controls">
+                <button type="button" id="scrollLeftBtn">&laquo; 往前</button>
+                <button type="button" id="scrollRightBtn">往後 &raquo;</button>
+            </div>
+        </div>
+        <div class="scrubber-track" id="scrubberTrack"></div>
+    </section>
+
+    <section class="manifest-section">
+        <h2 id="manifestTitle">本季明確艦船進出總覽</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>日期</th>
+                        <th>來源 / 類別</th>
+                        <th>國籍</th>
+                        <th>艦名 / 艦型 (舷號)</th>
+                        <th>通過水道與進出方向</th>
+                        <th>當日共機</th>
+                    </tr>
+                </thead>
+                <tbody id="manifestBody"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script>
+const QUARTERS = [
+    { id: 'Q1', title: '第一季 (1–3月)', start: '2026-01-01', end: '2026-03-31', months: [1, 2, 3] },
+    { id: 'Q2', title: '第二季 (4–6月)', start: '2026-04-01', end: '2026-06-30', months: [4, 5, 6] },
+    { id: 'Q3', title: '第三季 (7–9月)', start: '2026-07-01', end: '2026-09-30', months: [7, 8, 9] },
+    { id: 'Q4', title: '第四季 (10–12月)', start: '2026-10-01', end: '2026-12-31', months: [10, 11, 12] }
+];
+
+const CAT_META = {
+    cover: { label: '季度總覽', color: '#112236' },
+    foreign_transit: { label: '外國軍艦通過台海', color: '#0D6E8A' },
+    jmod_ship: { label: '防衛省艦艇進出', color: '#C46A1B' },
+    pla_surge: { label: '共機爆量日', color: '#B8292F' },
+    msa_warning: { label: '台海航警演訓', color: '#6B4C8A' },
+    jmod_air: { label: '防衛省軍機動態', color: '#3B6998' }
+};
+
+let activeQuarter = 'Q1';
+let activeFilter = 'all';
+let activeSlideIdx = 0;
+
+let dailySortiesMap = new Map(); // 'YYYY-MM-DD' -> { sorties, vessels }
+let quarterEvents = { Q1: [], Q2: [], Q3: [], Q4: [] };
+let currentSlides = [];
+
+function escapeHtml(val) {
+    return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function normDate(str) {
+    if (!str) return null;
+    const m = String(str).trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+    if (!m) return null;
+    return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+}
+
+function truthy(v) {
+    return ['1', '1.0', 'true', 'yes', '✅'].includes(String(v ?? '').trim().toLowerCase());
+}
+
+function cleanRemark(row) {
+    for (const k of ['備考', 'remark']) {
+        const v = String(row[k] ?? '').trim();
+        if (v && !['nan', 'true', 'false', '-'].includes(v.toLowerCase())) return v;
+    }
+    return '';
+}
+
+function getQuarterId(dateStr) {
+    const month = parseInt(dateStr.slice(5, 7), 10);
+    if (month <= 3) return 'Q1';
+    if (month <= 6) return 'Q2';
+    if (month <= 9) return 'Q3';
+    return 'Q4';
+}
+
+function inTaiwanFence(coordStr) {
+    if (!coordStr || typeof coordStr !== 'string') return false;
+    for (const pt of coordStr.split(';')) {
+        const parts = pt.trim().split(',');
+        if (parts.length !== 2) continue;
+        const lat = parseFloat(parts[0]);
+        const lon = parseFloat(parts[1]);
+        if (!isNaN(lat) && !isNaN(lon) && lat >= 21.0 && lat <= 28.5 && lon >= 117.0 && lon <= 124.0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+async function fetchCsvSafe(url) {
+    try {
+        const resp = await fetch(url);
+        if (!resp.ok) return [];
+        const text = (await resp.text()).replace(/^\uFEFF/, '');
+        if (!text.trim()) return [];
+        return Papa.parse(text, { header: true, skipEmptyLines: true }).data || [];
+    } catch (err) {
+        console.warn('CSV load error:', url, err);
+        return [];
+    }
+}
+
+async function initTimelinePage() {
+    const hashQ = new URLSearchParams(window.location.search).get('q');
+    if (hashQ && QUARTERS.some(q => q.id === hashQ.toUpperCase())) {
+        activeQuarter = hashQ.toUpperCase();
+    }
+
+    const [jbRows, ntRows, nwRows] = await Promise.all([
+        fetchCsvSafe('data/JapanandBattleship.csv'),
+        fetchCsvSafe('data/naval_transits.csv'),
+        fetchCsvSafe('data/navigation_warnings/military_exercises.csv')
+    ]);
+
+    buildDataModel(jbRows, ntRows, nwRows);
+    bindControls();
+    renderQuarterCards();
+    selectQuarter(activeQuarter);
+}
+
+function buildDataModel(jbRows, ntRows, nwRows) {
+    dailySortiesMap.clear();
+    quarterEvents = { Q1: [], Q2: [], Q3: [], Q4: [] };
+
+    // 1. JapanandBattleship.csv (2026)
+    jbRows.forEach((r, idx) => {
+        const d = normDate(r.date);
+        if (!d || !d.startsWith('2026-')) return;
+        const sorties = parseFloat(r.pla_aircraft_sorties);
+        const vessels = parseFloat(r.plan_vessel_sorties);
+        dailySortiesMap.set(d, {
+            sorties: isNaN(sorties) ? 0 : sorties,
+            vessels: isNaN(vessels) ? 0 : vessels
+        });
+
+        const straits = ['與那國', '宮古', '大禹', '對馬'].filter(s => truthy(r[s]));
+        const vesselType = String(r['艦型'] ?? '').trim();
+        const hasVessel = Boolean(vesselType && vesselType.toLowerCase() !== 'nan' && vesselType !== '未提及');
+        const isJoint = truthy(r['聯合演訓']);
+        const isCarrier = truthy(r['航母活動']);
+        const isShip = truthy(r['艦通過']) || straits.length > 0 || hasVessel || isJoint || isCarrier;
+        const remark = cleanRemark(r);
+        const country = String(r['國家'] ?? '').trim() || '中國';
+
+        let direction = '';
+        if (truthy(r['進'])) direction = '← 進入東海';
+        else if (truthy(r['出'])) direction = '→ 駛向太平洋／日本海';
+        else if (isShip) direction = '海域航行／演訓';
+
+        if (isShip) {
+            const straitLabel = straits.length ? straits.map(s => `${s}海峽`).join('、') : (isCarrier ? '第一島鏈周邊海域' : '西太平洋／周邊海域');
+            const headline = `${country}艦艇${straits.length ? `經${straits.join('、')}` : '動態'}${truthy(r['進']) ? '進入東海' : truthy(r['出']) ? '出向太平洋' : ''}`;
+            quarterEvents[getQuarterId(d)].push({
+                id: `jmod-ship-${d}-${idx}`,
+                date: d,
+                category: 'jmod_ship',
+                headline,
+                shortTitle: `${country} ${hasVessel ? vesselType.split('、')[0] : straitLabel}`,
+                narrative: remark || `${country}海軍艦艇於 ${straitLabel} 活動。`,
+                explicitShip: {
+                    ships: hasVessel ? vesselType : '未指明艦型',
+                    hull: '',
+                    country,
+                    waterway: straitLabel,
+                    direction: direction || '海域活動'
+                },
+                sourceLabel: '日本防衛省統合幕僚監部',
+                sourceUrl: 'https://www.mod.go.jp/js/press/index.html'
+            });
+        } else if (remark) {
+            quarterEvents[getQuarterId(d)].push({
+                id: `jmod-air-${d}-${idx}`,
+                date: d,
+                category: 'jmod_air',
+                headline: `${country}軍機周邊活動通報`,
+                shortTitle: `${country}軍機活動`,
+                narrative: remark,
+                explicitShip: null,
+                sourceLabel: '日本防衛省統合幕僚監部',
+                sourceUrl: 'https://www.mod.go.jp/js/press/index.html'
+            });
+        } else if (!isNaN(sorties) && sorties >= 20) {
+            quarterEvents[getQuarterId(d)].push({
+                id: `surge-${d}-${idx}`,
+                date: d,
+                category: 'pla_surge',
+                headline: `共機單日爆量 ${Math.round(sorties)} 架次`,
+                shortTitle: `共機爆量 ${Math.round(sorties)} 架次`,
+                narrative: `${d} 國防部公布共機擾台架次達 ${Math.round(sorties)} 架次（共艦 ${isNaN(vessels) ? 0 : Math.round(vessels)} 艘次），超過 20 架次爆量門檻。`,
+                explicitShip: null,
+                sourceLabel: '中華民國國防部 / 每日統計',
+                sourceUrl: ''
+            });
+        }
+    });
+
+    // 2. naval_transits.csv (2026)
+    ntRows.forEach((r, idx) => {
+        const d = normDate(r.Date);
+        if (!d || !d.startsWith('2026-')) return;
+        const ships = String(r.Ships ?? '').trim() || '外國軍艦';
+        const country = String(r.Country ?? '').trim() || '外國';
+        const hull = String(r.Hull_Number ?? '').trim();
+        const dateNote = String(r.Date_Note ?? '').trim();
+        quarterEvents[getQuarterId(d)].push({
+            id: `foreign-${d}-${idx}`,
+            date: d,
+            category: 'foreign_transit',
+            headline: `${country} 軍艦通過台灣海峽：${ships}`,
+            shortTitle: `${country} ${hull || ships.slice(0, 12)}`,
+            narrative: `${dateNote ? `期間：${dateNote}。` : ''}${ships}${hull ? `（舷號 ${hull}）` : ''} 公開通過台灣海峽。來源：${r.Source || '公開報導'}。`,
+            explicitShip: {
+                ships,
+                hull,
+                country,
+                waterway: '台灣海峽',
+                direction: '台灣海峽公開穿越'
+            },
+            sourceLabel: r.Source || '公開來源',
+            sourceUrl: r.Source_URL || ''
+        });
+    });
+
+    // 3. Taiwan-fenced MSA warnings (2026), deduplicated by (publish_date, channel)
+    const seenMsa = new Set();
+    nwRows.forEach((r, idx) => {
+        const d = normDate(r.publish_date);
+        if (!d || !d.startsWith('2026-')) return;
+        if (!inTaiwanFence(r.coordinates)) return;
+        const key = `${d}|${r.channel || ''}`;
+        if (seenMsa.has(key)) return;
+        seenMsa.add(key);
+        quarterEvents[getQuarterId(d)].push({
+            id: `msa-${d}-${idx}`,
+            date: d,
+            category: 'msa_warning',
+            headline: `${r.channel || '海事局'}發布台海圍欄內航警：${r.title || ''}`,
+            shortTitle: `${r.channel || '航警'} ${String(r.title || '').slice(0, 14)}`,
+            narrative: r.content_preview || r.title || '台海周邊海域軍事活動航行警告。',
+            explicitShip: null,
+            sourceLabel: r.channel || '中國海事局',
+            sourceUrl: r.url || ''
+        });
+    });
+
+    // Sort chronologically inside each quarter
+    Object.keys(quarterEvents).forEach(q => {
+        quarterEvents[q].sort((a, b) => a.date.localeCompare(b.date));
+    });
+}
+
+function bindControls() {
+    document.getElementById('filterPills').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter || 'all';
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+        rebuildSlidesAndRender(0);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => goSlide(activeSlideIdx - 1));
+    document.getElementById('btnNext').addEventListener('click', () => goSlide(activeSlideIdx + 1));
+    document.getElementById('scrollLeftBtn').addEventListener('click', () => {
+        document.getElementById('scrubberTrack').scrollBy({ left: -360, behavior: 'smooth' });
+    });
+    document.getElementById('scrollRightBtn').addEventListener('click', () => {
+        document.getElementById('scrubberTrack').scrollBy({ left: 360, behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') goSlide(activeSlideIdx - 1);
+        if (e.key === 'ArrowRight') goSlide(activeSlideIdx + 1);
+    });
+}
+
+function getQuarterStats(qId) {
+    const evs = quarterEvents[qId] || [];
+    const shipCount = evs.filter(e => e.explicitShip).length;
+    let totalSorties = 0, maxSorties = 0, surgeDays = 0;
+    const qObj = QUARTERS.find(q => q.id === qId);
+    dailySortiesMap.forEach((v, d) => {
+        if (d >= qObj.start && d <= qObj.end) {
+            totalSorties += v.sorties;
+            if (v.sorties > maxSorties) maxSorties = v.sorties;
+            if (v.sorties >= 20) surgeDays++;
+        }
+    });
+    return { eventCount: evs.length, shipCount, totalSorties, maxSorties, surgeDays };
+}
+
+function renderQuarterCards() {
+    const grid = document.getElementById('quarterGrid');
+    grid.innerHTML = '';
+    QUARTERS.forEach(q => {
+        const st = getQuarterStats(q.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quarter-card' + (q.id === activeQuarter ? ' active' : '');
+        btn.dataset.quarter = q.id;
+        btn.innerHTML = `
+            <div class="q-label"><span>2026 ${q.id}</span><span>${st.eventCount} 事件</span></div>
+            <div class="q-title">${q.title}</div>
+            <div class="q-metrics">
+                <span>艦艇進出 ${st.shipCount}</span>
+                <span>爆量 ${st.surgeDays} 天</span>
+                <span>峰值 ${Math.round(st.maxSorties)} 架次</span>
+            </div>
+        `;
+        btn.addEventListener('click', () => selectQuarter(q.id));
+        grid.appendChild(btn);
+    });
+}
+
+function selectQuarter(qId) {
+    activeQuarter = qId;
+    document.querySelectorAll('.quarter-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.quarter === qId);
+    });
+    rebuildSlidesAndRender(0);
+}
+
+function rebuildSlidesAndRender(startIdx) {
+    const qObj = QUARTERS.find(q => q.id === activeQuarter);
+    const evs = (quarterEvents[activeQuarter] || []).filter(e => activeFilter === 'all' || e.category === activeFilter);
+    const st = getQuarterStats(activeQuarter);
+
+    const coverSlide = {
+        id: `cover-${activeQuarter}`,
+        date: qObj.start,
+        category: 'cover',
+        headline: `2026 ${activeQuarter} ${qObj.title} 台海與第一島鏈態勢總覽`,
+        isCover: true,
+        stats: st,
+        explicitList: (quarterEvents[activeQuarter] || []).filter(e => e.category === 'foreign_transit')
+    };
+
+    currentSlides = [coverSlide, ...evs];
+    renderScrubber(evs);
+    renderManifestTable(quarterEvents[activeQuarter] || []);
+    goSlide(Math.min(startIdx, currentSlides.length - 1));
+}
+
+function goSlide(idx) {
+    if (currentSlides.length === 0) return;
+    activeSlideIdx = Math.max(0, Math.min(idx, currentSlides.length - 1));
+    const slide = currentSlides[activeSlideIdx];
+
+    document.getElementById('storyQuarterLabel').textContent = `2026 ${activeQuarter}`;
+    document.getElementById('storyCounter').textContent = `${activeSlideIdx + 1} / ${currentSlides.length}`;
+    document.getElementById('btnPrev').disabled = activeSlideIdx === 0;
+    document.getElementById('btnNext').disabled = activeSlideIdx === currentSlides.length - 1;
+
+    renderStorySlide(slide);
+    syncScrubberActive(slide.id);
+    renderWaveChart(slide);
+}
+
+function renderStorySlide(slide) {
+    const body = document.getElementById('storyBody');
+    const meta = CAT_META[slide.category] || CAT_META.cover;
+
+    if (slide.isCover) {
+        const st = slide.stats;
+        const foreignHtml = slide.explicitList.length
+            ? slide.explicitList.map(f => `<li><strong>${escapeHtml(f.date)}</strong> — ${escapeHtml(f.explicitShip.ships)} (${escapeHtml(f.explicitShip.country)})</li>`).join('')
+            : '<li>本季目前無公開外國軍艦通過台海紀錄</li>';
+        body.innerHTML = `
+            <div class="slide-kicker">
+                <span class="date-chip">2026 ${activeQuarter}</span>
+                <span class="cat-badge" style="background:${meta.color}">${meta.label}</span>
+            </div>
+            <h2 class="slide-headline">${escapeHtml(slide.headline)}</h2>
+            <div class="cover-stats">
+                <div class="cover-stat-box"><div class="num">${st.eventCount}</div><div class="lbl">收錄事件數</div></div>
+                <div class="cover-stat-box"><div class="num">${st.shipCount}</div><div class="lbl">明確艦船進出</div></div>
+                <div class="cover-stat-box"><div class="num">${Math.round(st.totalSorties)}</div><div class="lbl">季累計共機架次</div></div>
+                <div class="cover-stat-box"><div class="num">${Math.round(st.maxSorties)}</div><div class="lbl">單日最高架次</div></div>
+            </div>
+            <div class="ship-manifest is-foreign">
+                <div class="ship-manifest-title">本季外國軍艦通過台灣海峽紀錄</div>
+                <ul style="margin:0;padding-left:1.2rem;font-size:0.88rem;">${foreignHtml}</ul>
+            </div>
+            <button type="button" class="cta-start" id="btnStartQuarter">開始瀏覽本季事件 &rarr;</button>
+        `;
+        const startBtn = document.getElementById('btnStartQuarter');
+        if (startBtn) {
+            startBtn.addEventListener('click', () => {
+                if (currentSlides.length > 1) goSlide(1);
+            });
+        }
+        return;
+    }
+
+    const dayInfo = dailySortiesMap.get(slide.date) || { sorties: 0, vessels: 0 };
+    const isSurge = dayInfo.sorties >= 20;
+
+    let manifestHtml = '';
+    if (slide.explicitShip) {
+        const es = slide.explicitShip;
+        manifestHtml = `
+            <div class="ship-manifest ${slide.category === 'foreign_transit' ? 'is-foreign' : ''}">
+                <div class="ship-manifest-title">明確艦船進出紀錄 (EXPLICIT WARSHIP MANIFEST)</div>
+                <div class="manifest-grid">
+                    <div class="manifest-item"><strong>艦名 / 艦型</strong><span>${escapeHtml(es.ships)}${es.hull ? ` (${escapeHtml(es.hull)})` : ''}</span></div>
+                    <div class="manifest-item"><strong>國籍</strong><span>${escapeHtml(es.country)}</span></div>
+                    <div class="manifest-item"><strong>通過水道 / 海峽</strong><span>${escapeHtml(es.waterway)}</span></div>
+                    <div class="manifest-item"><strong>進出方向</strong><span>${escapeHtml(es.direction)}</span></div>
+                </div>
+            </div>
+        `;
+    }
+
+    body.innerHTML = `
+        <div class="slide-kicker">
+            <span class="date-chip">${escapeHtml(slide.date)}</span>
+            <span class="cat-badge" style="background:${meta.color}">${meta.label}</span>
+        </div>
+        <h2 class="slide-headline">${escapeHtml(slide.headline)}</h2>
+        ${manifestHtml}
+        <p class="slide-narrative">${escapeHtml(slide.narrative)}</p>
+        <div class="slide-context-strip">
+            <span>當日共機: <strong>${Math.round(dayInfo.sorties)} 架次</strong></span>
+            <span>當日共艦: <strong>${Math.round(dayInfo.vessels)} 艘次</strong></span>
+            ${isSurge ? '<span class="surge-callout">⚠ 共機爆量日 (&ge;20)</span>' : ''}
+            ${slide.sourceUrl ? `<a class="source-btn" href="${escapeHtml(slide.sourceUrl)}" target="_blank" rel="noopener noreferrer">來源: ${escapeHtml(slide.sourceLabel)} &nearr;</a>` : `<span>來源: ${escapeHtml(slide.sourceLabel)}</span>`}
+        </div>
+    `;
+}
+
+function renderScrubber(evs) {
+    const track = document.getElementById('scrubberTrack');
+    document.getElementById('scrubberSummary').textContent = `2026 ${activeQuarter} 時間軸（${evs.length} 筆事件）`;
+    track.innerHTML = '';
+
+    evs.forEach((ev, idx) => {
+        const meta = CAT_META[ev.category] || CAT_META.jmod_air;
+        const card = document.createElement('div');
+        card.className = 'flag-card';
+        card.dataset.slideId = ev.id;
+        card.style.borderTopColor = meta.color;
+        card.innerHTML = `
+            <div class="flag-date">
+                <span>${escapeHtml(ev.date.slice(5))}</span>
+                <span>${ev.explicitShip ? '⚓' : ''}</span>
+            </div>
+            <div class="flag-title">${escapeHtml(ev.shortTitle)}</div>
+        `;
+        card.addEventListener('click', () => goSlide(idx + 1));
+        track.appendChild(card);
+    });
+}
+
+function syncScrubberActive(slideId) {
+    const track = document.getElementById('scrubberTrack');
+    let activeEl = null;
+    track.querySelectorAll('.flag-card').forEach(el => {
+        const match = el.dataset.slideId === slideId;
+        el.classList.toggle('active', match);
+        if (match) activeEl = el;
+    });
+    if (activeEl) {
+        activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+}
+
+function renderManifestTable(evs) {
+    const tbody = document.getElementById('manifestBody');
+    document.getElementById('manifestTitle').textContent = `2026 ${activeQuarter} 明確艦船進出總覽`;
+    const shipEvs = evs.filter(e => e.explicitShip);
+    if (shipEvs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--slate);">本季無明確艦船紀錄</td></tr>';
+        return;
+    }
+    tbody.innerHTML = '';
+    shipEvs.forEach(ev => {
+        const dayInfo = dailySortiesMap.get(ev.date) || { sorties: 0 };
+        const es = ev.explicitShip;
+        const tr = document.createElement('tr');
+        tr.className = 'manifest-row';
+        tr.innerHTML = `
+            <td style="font-family:var(--font-mono);white-space:nowrap;">${escapeHtml(ev.date)}</td>
+            <td>${escapeHtml(CAT_META[ev.category]?.label || '')}</td>
+            <td>${escapeHtml(es.country)}</td>
+            <td><strong>${escapeHtml(es.ships)}</strong>${es.hull ? ` <small>(${escapeHtml(es.hull)})</small>` : ''}</td>
+            <td>${escapeHtml(es.waterway)} · ${escapeHtml(es.direction)}</td>
+            <td style="font-family:var(--font-mono);">${Math.round(dayInfo.sorties)}</td>
+        `;
+        tr.addEventListener('click', () => {
+            const idx = currentSlides.findIndex(s => s.id === ev.id);
+            if (idx >= 0) goSlide(idx);
+        });
+        tbody.appendChild(tr);
+    });
+}
+
+function buildQuarterDailySeries(qId) {
+    const qObj = QUARTERS.find(q => q.id === qId);
+    const start = new Date(`${qObj.start}T00:00:00Z`);
+    const end = new Date(`${qObj.end}T00:00:00Z`);
+    const out = [];
+    for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+        const ds = d.toISOString().slice(0, 10);
+        const info = dailySortiesMap.get(ds);
+        if (info) {
+            out.push({ date: ds, sorties: info.sorties, vessels: info.vessels });
+        } else if (ds <= '2026-12-11') {
+            out.push({ date: ds, sorties: 0, vessels: 0 });
+        }
+    }
+    return out;
+}
+
+function catmullRomPath(pts) {
+    if (pts.length < 2) return '';
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(pts.length - 1, i + 2)];
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+}
+
+function renderWaveChart(activeSlide) {
+    const svg = document.getElementById('sortiesWaveSvg');
+    const series = buildQuarterDailySeries(activeQuarter);
+    const W = 320, H = 460;
+    const padTop = 18, padBot = 18, leftX = 38, rightX = 304;
+    const maxSorties = Math.max(30, ...series.map(p => p.sorties));
+
+    document.getElementById('waveSubLabel').textContent = `2026 ${activeQuarter} · ${series.length} 日平滑波形`;
+    const activeDay = dailySortiesMap.get(activeSlide.date) || { sorties: 0 };
+    document.getElementById('waveReadout').textContent = `${Math.round(activeDay.sorties)} 架次`;
+
+    const yForIdx = i => padTop + (i / Math.max(1, series.length - 1)) * (H - padTop - padBot);
+    const xForVal = v => leftX + (v / maxSorties) * (rightX - leftX);
+
+    const pts = series.map((p, i) => ({ x: xForVal(p.sorties), y: yForIdx(i), ...p }));
+    const curveD = catmullRomPath(pts);
+    const areaD = `${curveD} L ${leftX} ${yForIdx(series.length - 1).toFixed(1)} L ${leftX} ${yForIdx(0).toFixed(1)} Z`;
+    const surgeX = xForVal(20).toFixed(1);
+
+    // Month labels
+    let monthMarks = '';
+    let seenMonth = '';
+    pts.forEach(p => {
+        const m = p.date.slice(5, 7);
+        if (m !== seenMonth) {
+            seenMonth = m;
+            monthMarks += `<text x="4" y="${(p.y + 4).toFixed(1)}" fill="#64748B" font-size="10" font-family="JetBrains Mono">${parseInt(m, 10)}月</text>`;
+            monthMarks += `<line x1="${leftX}" y1="${p.y.toFixed(1)}" x2="${rightX}" y2="${p.y.toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
+        }
+    });
+
+    // Event nodes on wave
+    const dateToPt = new Map(pts.map(p => [p.date, p]));
+    let nodesSvg = '';
+    currentSlides.slice(1).forEach((ev, idx) => {
+        const pt = dateToPt.get(ev.date);
+        if (!pt) return;
+        const color = (CAT_META[ev.category] || CAT_META.jmod_air).color;
+        nodesSvg += `<circle class="wave-ev-node" data-slide-idx="${idx + 1}" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.6" fill="${color}" stroke="#0E1D30" stroke-width="1.2" style="cursor:pointer;"/>`;
+    });
+
+    // Active beacon
+    const activePt = dateToPt.get(activeSlide.date) || pts[0];
+    const beaconSvg = activePt ? `
+        <line x1="${leftX}" y1="${activePt.y.toFixed(1)}" x2="${rightX}" y2="${activePt.y.toFixed(1)}" stroke="rgba(255,255,255,0.35)" stroke-dasharray="3 3" stroke-width="1"/>
+        <circle cx="${activePt.x.toFixed(1)}" cy="${activePt.y.toFixed(1)}" r="9" fill="rgba(56,189,248,0.22)"/>
+        <circle cx="${activePt.x.toFixed(1)}" cy="${activePt.y.toFixed(1)}" r="4.5" fill="#fff" stroke="#38BDF8" stroke-width="2"/>
+    ` : '';
+
+    svg.innerHTML = `
+        <defs>
+            <linearGradient id="waveStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="55%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#EF4444"/>
+            </linearGradient>
+            <linearGradient id="waveAreaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.12)"/>
+                <stop offset="65%" stop-color="rgba(245,158,11,0.22)"/>
+                <stop offset="100%" stop-color="rgba(239,68,68,0.35)"/>
+            </linearGradient>
+        </defs>
+        ${monthMarks}
+        <line x1="${leftX}" y1="${padTop}" x2="${leftX}" y2="${H - padBot}" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+        <line x1="${surgeX}" y1="${padTop}" x2="${surgeX}" y2="${H - padBot}" stroke="rgba(239,68,68,0.45)" stroke-dasharray="4 4" stroke-width="1.2"/>
+        <text x="${surgeX}" y="12" fill="#EF4444" font-size="9" font-family="JetBrains Mono" text-anchor="middle">20</text>
+        <path d="${areaD}" fill="url(#waveAreaGrad)"/>
+        <path d="${curveD}" fill="none" stroke="url(#waveStrokeGrad)" stroke-width="2.4" stroke-linecap="round"/>
+        ${nodesSvg}
+        ${beaconSvg}
+    `;
+
+    svg.querySelectorAll('.wave-ev-node').forEach(node => {
+        node.addEventListener('click', e => {
+            e.stopPropagation();
+            goSlide(parseInt(node.dataset.slideIdx, 10));
+        });
+    });
+
+    const tooltip = document.getElementById('waveTooltip');
+    svg.onmousemove = e => {
+        const rect = svg.getBoundingClientRect();
+        const relY = ((e.clientY - rect.top) / rect.height) * H;
+        const idx = Math.max(0, Math.min(pts.length - 1, Math.round(((relY - padTop) / (H - padTop - padBot)) * (pts.length - 1))));
+        const pt = pts[idx];
+        if (!pt) return;
+        tooltip.style.display = 'block';
+        tooltip.style.left = `${Math.min(rect.width - 170, Math.max(8, e.clientX - rect.left + 10))}px`;
+        tooltip.style.top = `${Math.max(8, e.clientY - rect.top - 28)}px`;
+        tooltip.textContent = `${pt.date} · 共機 ${Math.round(pt.sorties)} · 共艦 ${Math.round(pt.vessels)}`;
+    };
+    svg.onmouseleave = () => { tooltip.style.display = 'none'; };
+}
+
+window.addEventListener('load', initTimelinePage);
+</script>
+</body>
+</html>
