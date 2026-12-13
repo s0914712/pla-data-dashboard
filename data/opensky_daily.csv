@@ -1,4 +1,4 @@
 date,snapshots,total_ac_mean,total_ac_max,strait_ac_mean,strait_ac_min,strait_ac_max,m503_ac_mean,m503_ac_min,bashi_ac_mean,okinawa_ac_mean,cn_origin_mean,tw_origin_mean,us_origin_mean,jp_origin_mean,us_mil_unique,allied_mil_unique,bashi_mil_unique,strait_mil_unique,mil_callsigns,zsfz_dep,zsam_dep,rcbs_dep,rcqc_dep
 2026-12-11,0,,,,,,,,,,,,,,,,,,,24.0,14.0,26.0,51.0
-2026-12-12,1,135.0,135,53.0,53,53,21.0,21,14.0,0.0,67.0,30.0,5.0,7.0,0,0,0,0,,,,,
-2026-12-13,1,100.0,100,23.0,23,23,11.0,11,24.0,0.0,17.0,5.0,8.0,5.0,0,0,0,0,,,,,
+2026-12-12,1,135.0,135,53.0,53,53,21.0,21,14.0,0.0,67.0,30.0,5.0,7.0,0,0,0,0,,24,14,25,53
+2026-12-13,2,113.0,126,31.5,23,40,14.5,11,17.5,0.0,37.5,22.5,5.5,3.0,0,0,0,0,,,,,
