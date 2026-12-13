@@ -1,11 +1,11 @@
 {
-  "last_update": "2026-12-12T14:48:30.124034",
+  "last_update": "2026-12-13T13:26:40.914809",
   "stats": {
-    "timestamp": "2026-12-12T14:46:08.747585",
+    "timestamp": "2026-12-13T13:24:42.848640",
     "days_back": 7,
     "sources": {
       "cna": {
-        "scraped": 21,
+        "scraped": 11,
         "status": "success"
       },
       "xinhua": {
@@ -18,12 +18,12 @@
       }
     },
     "deduplication": {
-      "before": 50,
-      "after": 50,
+      "before": 40,
+      "after": 40,
       "removed": 0
     },
     "classification": {
-      "total": 50,
+      "total": 40,
       "relevant": 0,
       "status": "success"
     },
