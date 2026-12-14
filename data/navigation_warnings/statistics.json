@@ -1,24 +1,24 @@
 {
-  "update_time": "2026-12-13T15:56:30.501931",
-  "total_warnings": 539,
-  "new_this_run": 1,
-  "with_coordinates": 501,
-  "with_time_periods": 499,
-  "with_start_date": 499,
+  "update_time": "2026-12-14T17:19:36.114810",
+  "total_warnings": 543,
+  "new_this_run": 4,
+  "with_coordinates": 505,
+  "with_time_periods": 503,
+  "with_start_date": 503,
   "date_range": {
     "earliest": "2026-03-15",
-    "latest": "2026-12-13"
+    "latest": "2026-12-14"
   },
   "by_channel": {
     "广西海事局": 29,
-    "辽宁海事局": 166,
+    "辽宁海事局": 168,
     "海南海事局": 123,
-    "连云港海事局": 29,
+    "连云港海事局": 30,
     "广东海事局": 61,
     "天津海事局": 12,
-    "河北海事局": 18,
     "上海海事局": 5,
-    "山东海事局": 50,
+    "河北海事局": 18,
+    "山东海事局": 51,
     "浙江海事局": 41,
     "福建海事局": 5
   }
