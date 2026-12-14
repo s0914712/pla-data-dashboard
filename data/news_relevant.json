@@ -51608,5 +51608,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-14",
+      "title": "#东部熄灯号#立于高处听风雷，无形战线决胜负。#阅海峡#（温己方提供）",
+      "content": "#东部熄灯号#立于高处听风雷，无形战线决胜负。#阅海峡#（温己方提供）",
+      "url": "https://m.weibo.cn/detail/5376147035523292",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-14",
+      "title": "【#廉洁教育筑防线#】近日，东部战区海军某部组织官兵赴廉洁专修室开展参观见学活动。官兵们现场聆听廉洁...",
+      "content": "【#廉洁教育筑防线#】近日，东部战区海军某部组织官兵赴廉洁专修室开展参观见学活动。官兵们现场聆听廉洁纪律讲解，观看廉洁电教片，在鲜活事例中感悟清正内涵，进一步知廉明纪，增强严守纪律规矩意识。（汪文豪、徐强、吴健、胡锦超、汪银银）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5376026239828646",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-14",
+      "title": "【#军体运动会火热开赛#】近日，武警江西总队上饶支队军事体育运动会火热开赛。赛场即是战场，来自各中队...",
+      "content": "【#军体运动会火热开赛#】近日，武警江西总队上饶支队军事体育运动会火热开赛。赛场即是战场，来自各中队的参赛官兵同台竞技、奋勇争先，围绕基础体能、技能比拼等课目展开激烈角逐。官兵们拼耐力、比技能、砺作风，以赛促训，为提升遂行任务能力打下坚实基础。（史延鑫、毛志炜、王海） ...全文",
+      "url": "https://m.weibo.cn/detail/5375935642599735",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
