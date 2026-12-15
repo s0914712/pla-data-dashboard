@@ -51665,5 +51665,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-15",
+      "title": "#东部熄灯号#平时练就杀招，战时敢拼刺刀。#阅海峡#（李晗健提供）",
+      "content": "#东部熄灯号#平时练就杀招，战时敢拼刺刀。#阅海峡#（李晗健提供）",
+      "url": "https://m.weibo.cn/detail/5376509423913507",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-15",
+      "title": "【#海警青年联谊会来了#】近日，福建泉州海警局组织开展“海丝聚友，逐浪刺桐”青年联谊活动。平日坚守岗...",
+      "content": "【#海警青年联谊会来了#】近日，福建泉州海警局组织开展“海丝聚友，逐浪刺桐”青年联谊活动。平日坚守岗位的青年执法员与驻地青年相聚一堂，通过趣味游戏、默契问答、自由交流等环节打破陌生感、拉近距离。大家在欢声笑语中增进了解，这场相遇搭建起军地青年沟通交往的桥梁。（潘振泽）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5376388627955868",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-15",
+      "title": "#直击东部战区练兵备战现场#【#长空鹰眼淬硬功#】近日，第71集团军某部无人机分队奔赴陌生地域，开展...",
+      "content": "#直击东部战区练兵备战现场#【#长空鹰眼淬硬功#】近日，第71集团军某部无人机分队奔赴陌生地域，开展实装飞行训练。官兵紧贴复杂环境，检验无人机飞行性能，着力锤炼“侦得到、传得回、抗得扰”的侦察硬功。（严子昌、胡庆峰）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5376298079751135",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
