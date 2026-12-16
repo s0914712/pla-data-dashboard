@@ -51741,5 +51741,43 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-16",
+      "title": "【#理论文艺轻骑队下基层#】近日，东部战区空军某部开展文艺骨干集训暨理论文艺轻骑队服务慰问活动。队员...",
+      "content": "【#理论文艺轻骑队下基层#】近日，东部战区空军某部开展文艺骨干集训暨理论文艺轻骑队服务慰问活动。队员们辗转1100余公里，深入10余个独立驻防单位，融合开展理论宣讲、心理服务、文艺汇演、医疗巡诊、普法宣传等为兵服务，把组织的温暖送到基层一线。（陈昕、黄友南）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5376751015821524",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-16",
+      "title": "#直击东部战区练兵备战现场# 【#通信尖兵淬火升级#】近日，东部战区空军某部组织2026年信息通信系...",
+      "content": "#直击东部战区练兵备战现场# 【#通信尖兵淬火升级#】近日，东部战区空军某部组织2026年信息通信系统基础能力深训活动。此次深训紧扣信息通信保障任务实际，坚持按纲施训、从严治训、以战促训，在模拟实战环境中练技能、强基础、补短板。全体参训官兵在真训实练中进一步夯实信息通信保障能力根基。（温 ...全文",
+      "url": "https://m.weibo.cn/detail/5376660418855390",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
