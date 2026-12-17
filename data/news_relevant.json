@@ -51931,5 +51931,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-17",
+      "title": "【#古田寻根铸军魂#】近日，东部战区空军航空兵某部将秋季新兵下连的“第一课”搬到了闽西古田。新兵们走...",
+      "content": "【#古田寻根铸军魂#】近日，东部战区空军航空兵某部将秋季新兵下连的“第一课”搬到了闽西古田。新兵们走进古田会议会址，感悟“思想建党、政治建军”的伟力；在毛主席纪念园内，官兵拾级而上、整齐列队，敬献花篮、鞠躬致敬。一场跨越时空的红色寻根之旅，让新兵们读懂了“为谁扛枪、为谁打仗”，进一 ...全文",
+      "url": "https://m.weibo.cn/detail/5377113403425191",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-17",
+      "title": "【#持续掀起冬季练兵热潮#】近日，武警浙江总队舟山支队持续掀起冬季练兵热潮。官兵围绕基础体能、班组战...",
+      "content": "【#持续掀起冬季练兵热潮#】近日，武警浙江总队舟山支队持续掀起冬季练兵热潮。官兵围绕基础体能、班组战术、擒敌、刺杀等课目打磨战斗本领。同时，支队同步开展政工和后装岗位大练兵活动，全面锤炼思想政治工作能力和实战保障能力。（李晗健、但锦禹）#当兵就要练练练#",
+      "url": "https://m.weibo.cn/detail/5377022806721803",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-16",
+      "title": "#东部熄灯号#铁舰巡海天，白浪破深蓝。#阅海峡#（由沈旭航提供）",
+      "content": "#东部熄灯号#铁舰巡海天，白浪破深蓝。#阅海峡#（由沈旭航提供）",
+      "url": "https://m.weibo.cn/detail/5376871815708796",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]

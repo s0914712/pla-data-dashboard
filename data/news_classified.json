@@ -61140,5 +61140,24 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-17",
+      "title": "【#古田寻根铸军魂#】近日，东部战区空军航空兵某部将秋季新兵下连的“第一课”搬到了闽西古田。新兵们走...",
+      "content": "【#古田寻根铸军魂#】近日，东部战区空军航空兵某部将秋季新兵下连的“第一课”搬到了闽西古田。新兵们走进古田会议会址，感悟“思想建党、政治建军”的伟力；在毛主席纪念园内，官兵拾级而上、整齐列队，敬献花篮、鞠躬致敬。一场跨越时空的红色寻根之旅，让新兵们读懂了“为谁扛枪、为谁打仗”，进一 ...全文",
+      "url": "https://m.weibo.cn/detail/5377113403425191",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
