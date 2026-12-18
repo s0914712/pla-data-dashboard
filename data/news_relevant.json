@@ -52026,5 +52026,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-18",
+      "title": "【光荣停飞！#老飞告别蓝天#】奋飞有终，壮志无涯。近日，东部战区空军某部为停飞飞行员举行“告别蓝天”...",
+      "content": "【光荣停飞！#老飞告别蓝天#】奋飞有终，壮志无涯。近日，东部战区空军某部为停飞飞行员举行“告别蓝天”仪式。仪式现场，停飞飞行员身披“光荣停飞”绶带，向并肩作战数十载的“老战友”告别，并将陪伴多年的飞行头盔交给年轻飞行员，嘱咐他们要苦练精飞，守护好祖国的蓝天。（刘钧、斯汉、郑祺扬、胡 ...全文",
+      "url": "https://m.weibo.cn/detail/5377475791815009",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-18",
+      "title": "#直击东部战区练兵备战现场# 【#强化飞行保障能力#】近日，东部战区空军某场站开展飞行保障训练，他们...",
+      "content": "#直击东部战区练兵备战现场# 【#强化飞行保障能力#】近日，东部战区空军某场站开展飞行保障训练，他们坚持以作战需求为牵引，不断改进保障方法手段，强化部队全机型保障能力。（绪连权、张振宇、闵子骏、黄国泰）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5377385194324457",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-17",
+      "title": "#东部熄灯号#镜头锁定，杀气已抵咽喉。#阅海峡#（由李东昇提供）",
+      "content": "#东部熄灯号#镜头锁定，杀气已抵咽喉。#阅海峡#（由李东昇提供）",
+      "url": "https://m.weibo.cn/detail/5377234199905112",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]

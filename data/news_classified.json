@@ -61292,5 +61292,24 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-18",
+      "title": "【光荣停飞！#老飞告别蓝天#】奋飞有终，壮志无涯。近日，东部战区空军某部为停飞飞行员举行“告别蓝天”...",
+      "content": "【光荣停飞！#老飞告别蓝天#】奋飞有终，壮志无涯。近日，东部战区空军某部为停飞飞行员举行“告别蓝天”仪式。仪式现场，停飞飞行员身披“光荣停飞”绶带，向并肩作战数十载的“老战友”告别，并将陪伴多年的飞行头盔交给年轻飞行员，嘱咐他们要苦练精飞，守护好祖国的蓝天。（刘钧、斯汉、郑祺扬、胡 ...全文",
+      "url": "https://m.weibo.cn/detail/5377475791815009",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
