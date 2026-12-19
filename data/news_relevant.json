@@ -52140,5 +52140,24 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-18",
+      "title": "#东部熄灯号#尾焰裂长空，战鹰啸苍穹。#阅海峡#（由陈艳君提供）",
+      "content": "#东部熄灯号#尾焰裂长空，战鹰啸苍穹。#阅海峡#（由陈艳君提供）",
+      "url": "https://m.weibo.cn/detail/5377596591707719",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
