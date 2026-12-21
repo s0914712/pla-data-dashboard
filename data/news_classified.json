@@ -61501,5 +61501,24 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-21",
+      "title": "【#寻迹悟初心#】近日，第73集团军某旅组织新下连的战友走进围头“八·二三”战地公园，追寻红色足迹、...",
+      "content": "【#寻迹悟初心#】近日，第73集团军某旅组织新下连的战友走进围头“八·二三”战地公园，追寻红色足迹、感悟初心使命。大家纷纷表示，将传承先辈精神，砥砺强军意志，以昂扬姿态投身练兵备战，苦练打赢本领。（周振鑫、胥书畅）#新兵下连#",
+      "url": "https://m.weibo.cn/detail/5378562954626137",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
