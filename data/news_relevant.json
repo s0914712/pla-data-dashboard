@@ -52216,5 +52216,81 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-22",
+      "title": "【#情暖寒冬，喜与良缘！#】军营传暖意，青春遇良缘。近日，共青团江苏省委联合武警江苏总队开展军地青年...",
+      "content": "【#情暖寒冬，喜与良缘！#】军营传暖意，青春遇良缘。近日，共青团江苏省委联合武警江苏总队开展军地青年交友联谊暨“婚恋大讲堂”进军营活动。120名军地单身青年走进军营，通过军事科目观摩、趣味游戏、一对一交流，开启一场军营里的青春浪漫之约。（杨春周、张树彬、张志昊、马振、刘宇齐）#军地联谊 ...全文",
+      "url": "https://m.weibo.cn/detail/5378925343278807",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-22",
+      "title": "#今日冬至#【#冬至练兵海报发布# 】今天，是二十四节气中的冬至。昼最短，夜最长，寒气渐深，风雪渐紧...",
+      "content": "#今日冬至#【#冬至练兵海报发布# 】今天，是二十四节气中的冬至。昼最短，夜最长，寒气渐深，风雪渐紧，正是练兵备战的时候。一组冬至练兵海报，陪你度过最长的夜，带你领略官兵的胜战豪情！（黄振宇、嵇吴椳、汪晓锋、张嘉泽、唐浩然、王浩景）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5378895144291329",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-22",
+      "title": "【#砺剑沙场#直击武警江苏总队特战队员实战化训练】近日，武警江苏总队组织特战队员开展实战化训练。演训...",
+      "content": "【#砺剑沙场#直击武警江苏总队特战队员实战化训练】近日，武警江苏总队组织特战队员开展实战化训练。演训全程紧贴实战背景，在山林、郊野复杂环境中连贯设置多课目考核。在高强度、高压力的连续考验中，磨砺特战本领、锤炼战斗意志，持续提升复杂条件下遂行任务、反恐制胜实战能力。（张志昊） ...全文",
+      "url": "https://m.weibo.cn/detail/5378834750505337",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-21",
+      "title": "#东部熄灯号#把血性压进枪膛，蓄力一击制胜。#阅海峡#（由胡若愚提供）",
+      "content": "#东部熄灯号#把血性压进枪膛，蓄力一击制胜。#阅海峡#（由胡若愚提供）",
+      "url": "https://m.weibo.cn/detail/5378683751107841",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
