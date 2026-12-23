@@ -61653,5 +61653,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-23",
+      "title": "【#队列会操气场全开#】步伐铿锵，动作整齐！近日，第71集团军“攻坚劲旅”组织队列会操，全面展示官兵...",
+      "content": "【#队列会操气场全开#】步伐铿锵，动作整齐！近日，第71集团军“攻坚劲旅”组织队列会操，全面展示官兵过硬作风和纪律意识。（胡庆峰、任俊鑫、王万良）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5379287731143195",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-23",
+      "title": "#直击东部战区练兵备战现场#【#砺剑无形战场#】近日，东部战区空军举行信息通信业务尖子比武。参赛官兵...",
+      "content": "#直击东部战区练兵备战现场#【#砺剑无形战场#】近日，东部战区空军举行信息通信业务尖子比武。参赛官兵全力以赴，展示过硬通信业务技能。（温己方、张英健、夏一凡、杜永豪）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5379197133653145",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-22",
+      "title": "#东部熄灯号#巨舰犁碧浪，暗流藏杀机。#阅海峡#（由陈立提供）",
+      "content": "#东部熄灯号#巨舰犁碧浪，暗流藏杀机。#阅海峡#（由陈立提供）",
+      "url": "https://m.weibo.cn/detail/5379046142911221",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
