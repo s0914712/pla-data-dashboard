@@ -52501,5 +52501,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-24",
+      "title": "【#先锋讲坛励斗志#】近日，东部战区海军某部一场以“红色家书”为主题的先锋讲坛，以情景剧的形式精彩上...",
+      "content": "【#先锋讲坛励斗志#】近日，东部战区海军某部一场以“红色家书”为主题的先锋讲坛，以情景剧的形式精彩上演。官兵们以红色文脉滋养初心、砥砺担当，以冲锋的姿态奋力书写新时代强军答卷。（王明飞、马茜、高杰、邱添硕、鞠宇心）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5379650118222372",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-24",
+      "title": "#直击东部战区练兵备战现场#【#锤炼全天候作战能力#】近日，东部战区海军某部开展多机型、跨昼夜飞行训...",
+      "content": "#直击东部战区练兵备战现场#【#锤炼全天候作战能力#】近日，东部战区海军某部开展多机型、跨昼夜飞行训练，锤炼飞行员在不同光照和气象条件下的驾驶能力，提升部队全天候作战水平。（郝勇飞、刘建义、王新宇、张继、周靖捷）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5379559521257228",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-23",
+      "title": "#东部熄灯号#蓄势待一令，抬眸定九霄。#阅海峡#（由刘建义提供）",
+      "content": "#东部熄灯号#蓄势待一令，抬眸定九霄。#阅海峡#（由刘建义提供）",
+      "url": "https://m.weibo.cn/detail/5379408526836573",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
