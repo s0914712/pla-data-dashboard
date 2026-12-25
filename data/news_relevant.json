@@ -52634,5 +52634,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-25",
+      "title": "【#官兵献血传爱心#】近日，东部战区海军某部组织官兵参加无偿献血活动。献血现场秩序井然，党员骨干主动...",
+      "content": "【#官兵献血传爱心#】近日，东部战区海军某部组织官兵参加无偿献血活动。献血现场秩序井然，党员骨干主动靠前。此次活动展现了官兵的奉献精神，彰显人民子弟兵为人民的宗旨意识。（孙柳飞、张方海、赵敬博、蒋文洋） #致敬人民子弟兵#",
+      "url": "https://m.weibo.cn/detail/5380012506874610",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-25",
+      "title": "#直击东部战区练兵备战现场#【#岗位练兵比武登场#】近日，东部战区海军航空兵某部开展岗位练兵比武，激...",
+      "content": "#直击东部战区练兵备战现场#【#岗位练兵比武登场#】近日，东部战区海军航空兵某部开展岗位练兵比武，激励官兵以昂扬姿态投身练兵备战，不断锤炼专业技能和战斗素养。（王志远、钟琦、陈默翾、周少龙、何佳明、付睿）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5379921909383920",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-24",
+      "title": "#东部熄灯号#逆光而行，奋发向上。#阅海峡#（由张志昊提供）",
+      "content": "#东部熄灯号#逆光而行，奋发向上。#阅海峡#（由张志昊提供）",
+      "url": "https://m.weibo.cn/detail/5379770914439817",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
