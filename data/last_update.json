@@ -1,15 +1,15 @@
 {
-  "last_update": "2026-12-24T06:03:27.363453",
+  "last_update": "2026-12-26T05:51:48.673764",
   "stats": {
-    "timestamp": "2026-12-24T06:00:38.874043",
+    "timestamp": "2026-12-26T05:50:06.600230",
     "days_back": 7,
     "sources": {
       "cna": {
-        "scraped": 13,
+        "scraped": 12,
         "status": "success"
       },
       "xinhua": {
-        "scraped": 10,
+        "scraped": 11,
         "status": "success"
       },
       "weibo": {
