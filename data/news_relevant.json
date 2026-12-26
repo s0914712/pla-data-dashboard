@@ -52691,5 +52691,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-26",
+      "title": "【纪念#毛主席诞辰133周年#】今天，是#毛泽东同志诞辰133周年#纪念日。东部战区空军某部举办“弘...",
+      "content": "【纪念#毛主席诞辰133周年#】今天，是#毛泽东同志诞辰133周年#纪念日。东部战区空军某部举办“弘扬伟大长征精神、奋进强军百年征程”情景课，用毛主席写的5首诗词串起5个篇章。官兵在沉浸式体验中感悟毛主席的丰功伟绩，进一步坚定奋斗强军之志。（彭立文、王明、仲翔宇、曹培刚）",
+      "url": "https://m.weibo.cn/detail/5380314496762532",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-25",
+      "title": "#东部熄灯号#战车列平野，重器镇山河。#阅海峡#（由李先知提供）",
+      "content": "#东部熄灯号#战车列平野，重器镇山河。#阅海峡#（由李先知提供）",
+      "url": "https://m.weibo.cn/detail/5380133302044867",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-25",
+      "title": "【#东部战区发布重磅视频车桥战役#】1944年春，侵华日军在苏中、苏北兵力空虚。粟裕定下“掏心战术”...",
+      "content": "【#东部战区发布重磅视频车桥战役#】1944年春，侵华日军在苏中、苏北兵力空虚。粟裕定下“掏心战术”，避开外围据点，远程奔袭车桥，打响#车桥战役#。新四军25分钟突破围墙、攻入镇内，白刃格斗歼顽敌；同时在芦家滩伏击驰援日军，摧毁碉堡50余，全歼日伪军！此役打通苏中、苏北、淮南、淮北战略联系， ...全文",
+      "url": "https://m.weibo.cn/detail/5380072909050749",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
