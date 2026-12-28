@@ -52824,5 +52824,43 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-28",
+      "title": "【#神电情综合服务队下基层#】山海虽远，温情直达。近日，91428部队“神电情”综合服务队先后深入多...",
+      "content": "【#神电情综合服务队下基层#】山海虽远，温情直达。近日，91428部队“神电情”综合服务队先后深入多个小散远阵地，将理论宣讲、心理疏导、战地文艺送到执勤一线，激发官兵练兵热情。（汪银银、谢琳婧、赖俞州、汪文豪）#军营生活#",
+      "url": "https://m.weibo.cn/detail/5381099669685068",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-28",
+      "title": "#直击东部战区练兵备战现场#【#装备换季保养登场#】近日，第73集团军某旅开展装备换季保养工作。官兵...",
+      "content": "#直击东部战区练兵备战现场#【#装备换季保养登场#】近日，第73集团军某旅开展装备换季保养工作。官兵以“精修细保”守护装备战斗力，增强学装、懂装、爱装、管装意识。（张梓林、漆春洋、郭一麟、严思怡、于亚林、李新）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5381009072980355",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
