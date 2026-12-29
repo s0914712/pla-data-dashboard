@@ -52862,5 +52862,81 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-29",
+      "title": "【牛！#打不断炸不烂的钢铁汽车队#】这是一支功勋卓著的连队，这是一支英勇善战的连队。从“钢铁运输线”...",
+      "content": "【牛！#打不断炸不烂的钢铁汽车队#】这是一支功勋卓著的连队，这是一支英勇善战的连队。从“钢铁运输线”上的向死而生，到强军新征程上的向战而行。时代在变，任务在变，但“钢铁汽车队”那股“打不断、炸不烂”的钢铁精神不变！今天，#东部战区#新媒体“战鼓”专栏带你走进战队——“钢铁汽车队”，学 ...全文",
+      "url": "https://m.weibo.cn/detail/5381416759593062",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-29",
+      "title": "#直击东部战区练兵备战现场#【#赛场亮剑砺精兵#】近日，第73集团军某旅举办第四届“钢铁战士杯”军体...",
+      "content": "#直击东部战区练兵备战现场#【#赛场亮剑砺精兵#】近日，第73集团军某旅举办第四届“钢铁战士杯”军体运动会，掀起向战为战的练兵热潮，有效检验了年度训练质效。（饶一凡、李冬冬、胥书畅、李振杰、陈文轩、罗有槟）#时刻准备战斗#",
+      "url": "https://m.weibo.cn/detail/5381371465040789",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-28",
+      "title": "#东部熄灯号#双翼驭长空，俯身镇金乌。#阅海峡#（由黄勇强提供）",
+      "content": "#东部熄灯号#双翼驭长空，俯身镇金乌。#阅海峡#（由黄勇强提供）",
+      "url": "https://m.weibo.cn/detail/5381220466165509",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-28",
+      "title": "【20秒，20发子弹，200环！第71集团军“临汾旅”#速射枪王罗伟健闪亮登场#】 他带着省散打冠军...",
+      "content": "【20秒，20发子弹，200环！第71集团军“临汾旅”#速射枪王罗伟健闪亮登场#】 他带着省散打冠军的荣誉入伍，立志要当“兵王”。面对挫折，他化身“拼命三郎”，反复琢磨要领，最终打破连队尘封40余年的纪录。今天，#东部战区#新媒体“战鼓”专栏带你走近“战星”——第71集团军“临汾旅”“速射枪王”罗 ...全文",
+      "url": "https://m.weibo.cn/detail/5381160071071547",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
