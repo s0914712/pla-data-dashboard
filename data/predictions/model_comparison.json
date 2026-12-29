@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-29 04:34:46",
-  "n": 148,
+  "generated_at": "2026-12-29 09:10:43",
+  "n": 149,
   "min_n": 10,
   "legacy_ok": true,
   "legacy_stale": false,
-  "legacy_asof": "2026-12-28",
+  "legacy_asof": "2026-12-29",
   "bias_convention": "predicted_minus_actual",
   "note": "此處只比點預測與區間；機率的對照見機率檢討區塊",
   "models": {
     "new": {
       "label": "SurgeForecaster 3.4.0",
-      "MAE": 5.348,
-      "bias": -0.4628,
-      "pin90": 2.8591,
-      "cov90": 0.9122,
-      "width": 22.9824
+      "MAE": 5.3309,
+      "bias": -0.4785,
+      "pin90": 2.8568,
+      "cov90": 0.9128,
+      "width": 22.951
     },
     "legacy": {
       "label": "CatBoost 2.8.0",
-      "MAE": 5.198,
-      "bias": -2.4372,
-      "pin90": 3.5739,
-      "cov90": 0.4324,
-      "width": 9.2365
+      "MAE": 5.202,
+      "bias": -2.4597,
+      "pin90": 3.5849,
+      "cov90": 0.4295,
+      "width": 9.1846
     }
   },
   "forecast": [
@@ -68,6 +68,6 @@
   ],
   "window": [
     "2026-07-31",
-    "2026-12-28"
+    "2026-12-29"
   ]
 }
