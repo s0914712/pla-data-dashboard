@@ -53014,5 +53014,100 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-30",
+      "title": "【#主题演讲比赛励斗志#】近日，东部战区空军某部组织“热爱、建设、奉献”主题演讲比赛，引导官兵强化主...",
+      "content": "【#主题演讲比赛励斗志#】近日，东部战区空军某部组织“热爱、建设、奉献”主题演讲比赛，引导官兵强化主人翁意识，在本职岗位创造辉煌业绩。（韩彬 陆雅丽、詹鹏）#思想政治教育#",
+      "url": "https://m.weibo.cn/detail/5381824445940015",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-30",
+      "title": "【登陆先锋！#072A型坦克登陆舰高清画面来了#】它“兼容广”——采用多种装载模式，适配搭载多型主战...",
+      "content": "【登陆先锋！#072A型坦克登陆舰高清画面来了#】它“兼容广”——采用多种装载模式，适配搭载多型主战坦克、装甲车辆，可成建制装载转运人员物资装备，兼顾岛礁补给、战场支援等保障任务；它“泛水快”——发挥两栖装甲投送优势，装甲泛水编波、突击上陆，实现整建制重装集群投送，遂行大规模两栖登陆作 ...全文",
+      "url": "https://m.weibo.cn/detail/5381779148245865",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-30",
+      "title": "【#海空雄鹰新传人来了#】近日，东部战区海军航空兵某部开展新干部和下连新兵集训。通过“寻根、铸魂、凝...",
+      "content": "【#海空雄鹰新传人来了#】近日，东部战区海军航空兵某部开展新干部和下连新兵集训。通过“寻根、铸魂、凝望、砺鹰”四个环节，帮助他们读懂部队的光荣传统，带着所学奔赴新岗位，成为新一代 “海空雄鹰传人”。（黄勇强、程浩、刘镇毓、王浩景、袁海洋、张硕）#传承红色基因#",
+      "url": "https://m.weibo.cn/detail/5381733848714266",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-29",
+      "title": "#东部熄灯号#责任在肩，枪口向前，训练场上，吼出男儿血性！#阅海峡#（由李振杰提供）",
+      "content": "#东部熄灯号#责任在肩，枪口向前，训练场上，吼出男儿血性！#阅海峡#（由李振杰提供）",
+      "url": "https://m.weibo.cn/detail/5381582853509432",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-29",
+      "title": "【#2027征兵宣传开始啦#】强军征程，等你入列！近日，江苏省无锡市锡山区人武部走进无锡学院，开展征...",
+      "content": "【#2027征兵宣传开始啦#】强军征程，等你入列！近日，江苏省无锡市锡山区人武部走进无锡学院，开展征兵宣传进校园活动。青春不止书卷，更有迷彩与远方！（吴将、缪佳斌）#征兵宣传#",
+      "url": "https://m.weibo.cn/detail/5381492256539222",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
