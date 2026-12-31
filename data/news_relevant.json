@@ -53185,5 +53185,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-31",
+      "title": "【倚天长剑啸东风！#东部战区发布战歌剑#】 深山戈壁间，一代代东风执剑人枕戈待旦，以一身戎装赴使命，...",
+      "content": "【倚天长剑啸东风！#东部战区发布战歌剑#】 深山戈壁间，一代代东风执剑人枕戈待旦，以一身戎装赴使命，凭满腔赤诚卫山河，矢志捍卫国家统一，守护九州安定、万家安康。今天，#东部战区#新媒体“战鼓”专栏发布战歌《剑》，致敬每一位隐姓埋名的东风执剑人！（东部战区融媒体中心，伊卜、李晓立等）  ...全文",
+      "url": "https://m.weibo.cn/detail/5382141538994972",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-31",
+      "title": "#直击东部战区练兵备战现场#【#以赛促训强筋骨#】近日，第73集团军某旅举办第五届“强军精武杯”军事...",
+      "content": "#直击东部战区练兵备战现场#【#以赛促训强筋骨#】近日，第73集团军某旅举办第五届“强军精武杯”军事体育运动会暨创破纪录比武。官兵围绕两大类38个项目展开激烈角逐，在速度与力量的碰撞中检验练兵质效，在血性与意志的较量中磨砺铁骨。（陈志兴、徐晓龙、李诗杰、刘志勇、李果霖、王志颖） ...全文",
+      "url": "https://m.weibo.cn/detail/5382096237101263",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-30",
+      "title": "#东部熄灯号#突破自我，挑战极限！#阅海峡#（由陈文轩提供）",
+      "content": "#东部熄灯号#突破自我，挑战极限！#阅海峡#（由陈文轩提供）",
+      "url": "https://m.weibo.cn/detail/5381945241636317",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
