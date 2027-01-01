@@ -53356,5 +53356,62 @@
       "category": "",
       "sentiment": ""
     }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2027-01-01",
+      "title": "#新年的第一条微博#【2027，#战位有我请放心#】百年砺剑迎新岁，枕戈待旦守战位。今天是 2027...",
+      "content": "#新年的第一条微博#【2027，#战位有我请放心#】百年砺剑迎新岁，枕戈待旦守战位。今天是 2027 年第一天，# 东部战区 #全体官兵坚守一线战位，向祖国和人民报告：新年，我在战位，请放心！祝全国人民#新年快乐#、顺遂安康！（东部战区融媒体中心）",
+      "url": "https://m.weibo.cn/detail/5382428425454051",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-31",
+      "title": "#东部熄灯号#踏风辞旧岁，冲阵启新程。#阅海峡#（由刘志勇提供）",
+      "content": "#东部熄灯号#踏风辞旧岁，冲阵启新程。#阅海峡#（由刘志勇提供）",
+      "url": "https://m.weibo.cn/detail/5382307629237245",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
+  },
+  {
+    "category": "CCP_news_and_blog",
+    "is_relevant": true,
+    "country1": "",
+    "country2": "",
+    "sentiment_score": 0.0,
+    "sentiment_label": "neutral",
+    "extracted_data": {},
+    "confidence": 0.0,
+    "original_article": {
+      "date": "2026-12-31",
+      "title": "【#暖心团辅稳心态#】近日，第73集团军某旅针对新战友第二阶段开展趣味心理团辅活动，舒缓新战友心理压...",
+      "content": "【#暖心团辅稳心态#】近日，第73集团军某旅针对新战友第二阶段开展趣味心理团辅活动，舒缓新战友心理压力、融洽战友氛围，助力全体新战友卸下心理包袱，稳步走好军营成长路。（丁兴军、刘玉清、许文强、朱万福）#心理团辅活动#",
+      "url": "https://m.weibo.cn/detail/5382217036467072",
+      "source": "weibo",
+      "category": "",
+      "sentiment": ""
+    }
   }
 ]
