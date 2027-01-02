@@ -32,8 +32,8 @@
     "neutral": 1,
     "positive": 2
   },
-  "best_cat_acc": 0.4489247311827957,
-  "best_sent_acc": 0.7634408602150538,
+  "best_cat_acc": 0.44819277108433736,
+  "best_sent_acc": 0.7349397590361446,
   "pretrained_name": "bert-base-chinese",
   "max_len": 256
 }
